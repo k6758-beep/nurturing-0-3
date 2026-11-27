@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <title>高雄暖心育兒通·守護0-3歲寶寶的成長</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Sans TC & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // 0_3_app 原版暖色系
+            cream: '#FFFBF5',
+            sand: '#F7EFE5',
+            apricot: { DEFAULT: '#E88D67', dark: '#C96A42', light: '#FDF0E8', border: '#F3C6B1' },
+            sage: { DEFAULT: '#6B9E78', dark: '#4D7D59', light: '#EEF5F0', border: '#C3DEC9' },
+            coral: { DEFAULT: '#D95B5B', dark: '#B84343', light: '#FDF0F0', border: '#F2BDBD' },
+            cocoa: { DEFAULT: '#3D322C', muted: '#6E5D54', subtle: '#9A8980' },
+            sun: { DEFAULT: '#F5B041', light: '#FEF3DC', dark: '#8A5A00' }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Noto Sans Thai"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Huninn"', '"Noto Sans TC"', 'sans-serif']
+          },
+          boxShadow: {
+            warm: '0 8px 26px -4px rgba(140, 98, 73, 0.11)',
+            card: '0 2px 12px -2px rgba(140, 98, 73, 0.07)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFBF5;
+      color: #3D322C;
+      font-family: 'Noto Sans TC', 'Noto Sans Thai', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 隱藏橫向捲軸 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 紙本檢核表「網底」視覺紋理 */
+    .shaded-option {
+      background-color: #EFEAE4;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(110, 93, 84, 0.08),
+        rgba(110, 93, 84, 0.08) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+    }
+
+    /* 柔和進場動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    /* 觸控回饋 */
+    .btn-touch {
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-touch:active {
+      transform: scale(0.97);
+    }
+
+    /* 標題字：jf open 粉圓（Huninn），只有單一字重，避免被加粗變形 */
+    h1, h2, .font-display { font-family: 'Huninn', 'Noto Sans TC', sans-serif; font-weight: 400 !important; letter-spacing: 0.01em; }
+
+    /* 鍵盤操作可見焦點 */
+    :focus-visible { outline: 3px solid #F5B041; outline-offset: 2px; }
+
+    /* 成長尺 */
+    .ruler-track { position: relative; height: 10px; border-radius: 999px; background: #F7EFE5; }
+    .ruler-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: #E88D67; }
+    .ruler-mark { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+    .ruler-sun { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 999px; background: #F5B041; border: 4px solid #fff; box-shadow: 0 4px 12px -4px rgba(140,98,73,.35); }
+
+    /* 重要時間：垂直時間線 */
+    .tl-rail { position: relative; padding-left: 1.75rem; }
+    .tl-rail::before { content: ''; position: absolute; left: 0.55rem; top: 0.75rem; bottom: 0.75rem; width: 2px; background: #F0DFCF; }
+    .tl-dot { position: absolute; left: -1.62rem; top: 1.35rem; width: 14px; height: 14px; border-radius: 999px; border: 3px solid #FFFBF5; }
+    @media (min-width: 640px) { .tl-rail { padding-left: 2.25rem; } .tl-rail::before { left: 0.8rem; } .tl-dot { left: -1.92rem; } }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    /* Google 翻譯：隱藏預設工具列，避免版面下移 */
+    .goog-te-banner-frame, iframe.skiptranslate, .goog-te-balloon-frame, #goog-gt-tt, .goog-te-spinner-pos { display: none !important; }
+    body { top: 0 !important; }
+    .goog-text-highlight { background: none !important; box-shadow: none !important; }
+    #google_translate_element { display: none; }
+
+    /* 列印 / 儲存 PDF 樣式 */
+    @media print {
+      header, nav, .no-print, [role="dialog"] {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-cocoa selection:bg-sun-light selection:text-cocoa">
+
+  <!-- ==================== 頂部導覽與角色切換列 ==================== -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-apricot-border/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 品牌識別 -->
+      <div class="flex items-center gap-2.5">
+<svg viewBox="0 0 48 48" class="w-11 h-11 shrink-0" aria-hidden="true">
+          <path d="M6 41 Q24 37 44 41" stroke="#8A5A3B" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M30 40 q-2 -1 -2 -3 M34 40 q-2 -1 -2 -3" stroke="#8A5A3B" stroke-width="1.6" fill="none" stroke-linecap="round" />
+          <path d="M9 30 L2 35 L5 27 Z" fill="#6E9A2C" />
+          <ellipse cx="22" cy="28" rx="15" ry="11.5" fill="#9DC23F" />
+          <ellipse cx="24" cy="32" rx="10" ry="6.5" fill="#F4F1E1" />
+          <path d="M11 25 Q19 19 26 27 Q18 33 11 25 Z" fill="#7FA832" />
+          <circle cx="30" cy="17" r="10.5" fill="#A8CB45" />
+          <ellipse cx="33" cy="25" rx="6.5" ry="4" fill="#F5D63D" />
+          <circle cx="32.5" cy="16" r="4.6" fill="#FFFFFF" />
+          <circle cx="32.8" cy="16.2" r="2.5" fill="#2E2A24" />
+          <circle cx="33.7" cy="15.2" r="0.9" fill="#FFFFFF" />
+          <path d="M39.5 17.5 L46 19 L39.5 20.8 Z" fill="#4A463F" />
+          <circle cx="27" cy="21" r="2.2" fill="#F49A93" opacity=".7" />
+        </svg>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-lg sm:text-2xl text-cocoa leading-tight">
+              高雄暖心育兒通<span class="text-cocoa-muted text-sm sm:text-lg">·守護0-3歲寶寶的成長</span>
+            </h1>
+          </div>
+          <p class="hidden sm:block text-xs text-cocoa-muted">0至3歲嬰幼兒家庭發展檢核、疫苗日曆與在地托育資源</p>
+        </div>
+      </div>
+
+      <!-- 語言切換（中文／English／Tiếng Việt／Bahasa Indonesia／ภาษาไทย） -->
+      <div class="notranslate flex items-center gap-2 shrink-0" translate="no">
+        <label for="langSelect" class="hidden sm:inline text-xl" aria-hidden="true">🌐</label>
+        <select id="langSelect" onchange="setLanguage(this.value)" aria-label="Language / 語言"
+          class="px-3 py-2 rounded-xl bg-white border border-apricot-border text-sm font-extrabold text-cocoa focus:outline-none focus:ring-2 focus:ring-apricot cursor-pointer">
+          <option value="zh">🇹🇼 中文</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="vi">🇻🇳 Tiếng Việt</option>
+          <option value="id">🇮🇩 Bahasa Indonesia</option>
+          <option value="th">🇹🇭 ภาษาไทย</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <div id="google_translate_element"></div>
+  <div id="mtNoticeSlot" class="no-print"></div>
+
+  <!-- ======================================================================= -->
+  <!-- 視角 A：家長育兒端 (PARENT VIEW)                                        -->
+  <!-- ======================================================================= -->
+  <div id="parentViewWrapper" class="flex-1 flex flex-col">
+
+    <!-- ==================== 寶寶檔案 ＋ 0-3歲成長尺 ==================== -->
+    <section aria-label="寶寶基本檔案與目前月齡" class="max-w-6xl w-full mx-auto px-4 pt-4">
+      <div class="bg-white rounded-2xl border border-sand shadow-warm overflow-hidden">
+        <!-- 寶寶檔案 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 border-b border-sand">
+          <div class="px-3 sm:px-5 py-2.5 border-r border-sand">
+            <label for="inputBabyName" class="block text-[11px] sm:text-xs font-bold text-cocoa-muted">寶寶小名</label>
+            <input id="inputBabyName" type="text" maxlength="16" placeholder="例如：小橘子"
+              class="w-full bg-transparent text-base font-bold text-cocoa focus:outline-none rounded-md" />
+          </div>
+          <div class="px-3 sm:px-5 py-2.5 sm:border-r border-sand">
+            <label for="inputBirthDate" class="block text-[11px] sm:text-xs font-bold text-cocoa-muted">出生日期</label>
+            <input id="inputBirthDate" type="date"
+              class="w-full bg-transparent text-base font-bold text-cocoa focus:outline-none rounded-md" />
+          </div>
+          <div class="col-span-2 sm:col-span-1 px-3 sm:px-5 py-2.5 border-t sm:border-t-0 border-sand">
+            <label for="inputDistrict" class="block text-[11px] sm:text-xs font-bold text-cocoa-muted">居住行政區</label>
+            <select id="inputDistrict" class="w-full bg-transparent text-base font-bold text-cocoa focus:outline-none rounded-md cursor-pointer">
+                <option value="三民區">三民區</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 今天幾歲 ＋ 成長尺 -->
+        <div class="px-4 sm:px-6 pt-4 pb-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-sm text-cocoa-muted"><span class="js-baby-name font-bold text-cocoa">小橘子</span> 今天</p>
+              <p id="displayExactAge" class="font-display text-3xl sm:text-4xl text-cocoa leading-tight">0歲 6個月 10天</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 sm:justify-end">
+              <span id="badgeTotalDays" class="text-xs font-bold text-cocoa-muted">出生第 194 天</span>
+              <div id="eligibleStageBannerSlot"></div>
+            </div>
+          </div>
+          <div id="growthRuler" aria-label="0到3歲成長尺"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 桌面版主分頁導覽列 (3大核心功能) ==================== -->
+    <nav aria-label="家長育兒功能選單" class="hidden md:block max-w-6xl w-full mx-auto px-4 pt-4 no-print">
+      <div class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-sand">
+        <button
+          type="button"
+          data-tab="timeline"
+          onclick="switchParentTab('timeline')"
+          class="parent-tab-btn btn-touch py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="currentColor" fill-opacity=".14"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M12 18c-2.7-1.7-4-3.1-4-4.6a2 2 0 0 1 4-.8 2 2 0 0 1 4 .8c0 1.5-1.3 2.9-4 4.6z" fill="currentColor" stroke="none"/></svg>
+          <span>重要時間與日曆（0-3歲）</span>
+        </button>
+        <button
+          type="button"
+          data-tab="screening"
+          onclick="switchParentTab('screening')"
+          class="parent-tab-btn btn-touch py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.8" fill="currentColor" fill-opacity=".14"/><path d="M9.2 4.5V3.2h5.6v1.3"/><path d="M8.6 11.6l1.7 1.7 3.4-3.4M8.6 16.6h6.8"/></svg>
+          <span>0-3歲發展檢核與早療轉介</span>
+        </button>
+        <button
+          type="button"
+          data-tab="resources"
+          onclick="switchParentTab('resources')"
+          class="parent-tab-btn btn-touch py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 9.6V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.6" fill="currentColor" fill-opacity=".14"/><path d="M3 11.2 12 4l9 7.2"/><path d="M12 18c-2.7-1.7-4-3.1-4-4.6a2 2 0 0 1 4-.8 2 2 0 0 1 4 .8c0 1.5-1.3 2.9-4 4.6z" fill="currentColor" stroke="none"/></svg>
+          <span>高雄育兒資源 / 臨托 / 公托與篩檢機構</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== 主內容區域 ==================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-4 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-12">
+
+      <!-- =================================================================== -->
+      <!-- 分頁一：成長時間軸與日曆 (0-3歲預防針與發展檢核時程)               -->
+      <!-- =================================================================== -->
+      <section id="panel-timeline" class="parent-panel animate-fade-up space-y-4">
+        <!-- 頂部操作列 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-cocoa flex items-center gap-2">
+              <span>📅 0-3歲預防針接種與發展檢核時間軸</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-cocoa-muted mt-0.5">
+              依 <span class="font-bold text-apricot-dark js-baby-name">小橘子</span> 出生日期自動推算至滿 3 歲，可儲存至手機日曆（含前3天與前1天提醒）。
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="downloadAllIncompleteICS()"
+            class="btn-touch shrink-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-apricot hover:bg-apricot-dark text-white font-extrabold text-xs sm:text-sm shadow-sm cursor-pointer"
+          >
+            <span>📥 匯出全部未完成時程至手機日曆 (.ics)</span>
+          </button>
+        </div>
+
+        <div id="scheduleNoteSlot"></div>
+
+        <!-- 類型篩選器與進度條 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-tl-filter="all" onclick="setTimelineFilter('all')" class="tl-filter-btn btn-touch shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              全部時程
+            </button>
+            <button type="button" data-tl-filter="vaccine" onclick="setTimelineFilter('vaccine')" class="tl-filter-btn btn-touch shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              💉 預防針接種
+            </button>
+            <button type="button" data-tl-filter="screening" onclick="setTimelineFilter('screening')" class="tl-filter-btn btn-touch shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              📋 發展檢核 (9階段)
+            </button>
+            <button type="button" data-tl-filter="pending" onclick="setTimelineFilter('pending')" class="tl-filter-btn btn-touch shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              ⏳ 待完成項目
+            </button>
+          </div>
+
+          <!-- 完成進度統計 -->
+          <div class="bg-white px-4 py-2 rounded-2xl border border-sand flex items-center gap-3 shrink-0">
+            <span class="text-xs font-bold text-cocoa-muted">守護進度</span>
+            <div class="w-24 h-2.5 bg-sand rounded-full overflow-hidden">
+              <div id="timelineProgressBar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="timelineProgressText" class="text-xs font-extrabold text-sage-dark">0/20</span>
+          </div>
+        </div>
+
+        <!-- 時間軸卡片容器（極簡清爽版） -->
+        <div id="timelineListContainer" class="tl-rail space-y-3"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 分頁二：0-3歲兒童發展檢核與早療轉介                                 -->
+      <!-- =================================================================== -->
+      <section id="panel-screening" class="parent-panel hidden animate-fade-up space-y-4">
+        <!-- 檢核規則說明與 9 階段年齡區間頁籤 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sand space-y-3.5 no-print">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="space-y-1.5">
+              <h2 class="text-lg sm:text-xl font-black text-cocoa flex items-center gap-2">
+                <span>📋 0-3歲兒童發展檢核表（9大年齡區間）</span>
+              </h2>
+              <!-- 判定規則（依臺北市學齡前兒童發展檢核表 Taipei-II） -->
+              <p id="ruleTextSlot" translate="no" class="notranslate text-xs sm:text-sm font-bold text-cocoa bg-apricot-light/80 px-3.5 py-2.5 rounded-2xl border border-apricot-border leading-relaxed"></p>
+              <p class="text-xs sm:text-sm font-bold text-coral-dark">本檢核為居家初步篩檢，有疑慮或未通過初步篩檢，請帶寶寶到醫療院所做進一步檢查！</p>
+            </div>
+
+            <button
+              type="button"
+              onclick="resetCurrentStageAnswers()"
+              class="btn-touch shrink-0 px-3.5 py-2 rounded-xl bg-sand hover:bg-apricot-light text-cocoa-muted text-xs font-bold cursor-pointer self-start"
+            >
+              🔄 清除本階段重填
+            </button>
+          </div>
+
+          <!-- 9階段橫向可滑動頁籤（含突出「適齡」標示） -->
+          <div id="screeningStageTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-1">
+            <!-- 由 JS 動態生成 -->
+          </div>
+        </div>
+
+        <!-- 當前階段檢核題目主區塊 -->
+        <div id="screeningQuestionnaireCard" class="scroll-mt-36 sm:scroll-mt-24 bg-white rounded-2xl p-4 sm:p-6 shadow-card border border-sand space-y-4">
+          <!-- 階段標題、適用年齡區間、以及「條件式立即填寫按鈕」 -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-sand">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="stageHeaderBadge" class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-full bg-apricot-light text-apricot-dark">
+                  第 2 / 9 階段
+                </span>
+                <span id="stageAgeIntervalBadge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-sand text-cocoa">
+                  適用年齡區間：5個月16天 ～ 7個月15天
+                </span>
+                <span id="stageEligibilityHighlightBadge"></span>
+              </div>
+              <h3 id="stageHeaderTitle" class="text-lg sm:text-xl font-black text-cocoa pt-0.5">
+                滿6個月 兒童發展檢核表
+              </h3>
+            </div>
+
+            <!-- 條件式按鈕：僅當「目前適齡」才顯示「立即填寫本階段檢核表」 -->
+            <div id="stageActionArea" class="flex items-center gap-2 flex-wrap shrink-0 no-print">
+              <!-- 由 JS 動態渲染 -->
+            </div>
+          </div>
+
+          <!-- 網底圖例說明列 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-cream px-3.5 py-2.5 rounded-2xl border border-sand text-xs">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="font-bold text-cocoa">作答圖例：</span>
+              <span class="inline-flex items-center gap-1.5 font-bold text-cocoa-muted">
+                <span class="w-5 h-5 rounded-md bg-white border border-apricot-border inline-block"></span>
+                <span>一般白底（符合發展預期）</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-extrabold text-cocoa">
+                <span class="w-5 h-5 rounded-md shaded-option border border-cocoa-subtle inline-block"></span>
+                <span>網底選項（需留意之發展警訊）</span>
+              </span>
+            </div>
+            <div id="stageAnswerProgress" class="font-extrabold text-apricot-dark">
+              已作答 0 / 12 題
+            </div>
+          </div>
+
+          <!-- 檢核題目列表 -->
+          <div id="screeningQuestionsList" class="space-y-3.5 [&>div]:scroll-mt-28">
+            <!-- 由 JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- 檢核結果區塊（位於檢核題目正下方！含早期療育黃金期提醒與報告下載） -->
+        <!-- =============================================================== -->
+        <div id="screeningResultBelowContainer" class="space-y-4"></div>
+
+        <!-- =============================================================== -->
+        <!-- 自行初篩圖解示範區 -->
+        <!-- =============================================================== -->
+        <section aria-label="居家自行初篩圖解示範" class="bg-white rounded-2xl p-4 sm:p-6 shadow-card border border-sand space-y-4 no-print">
+          <div>
+            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-sage-light text-sage-dark mb-1">
+              🖼️ 居家自行初篩圖解
+            </span>
+            <h3 class="text-lg font-black text-cocoa">
+              不確定動作怎麼觀察？點選下方圖示查看居家初篩示範
+            </h3>
+            <p class="text-xs sm:text-sm text-cocoa-muted mt-0.5">
+              點擊任一張動作示範圖卡，即可查看標準姿勢圖解、居家小測試步驟與需留意的發展警訊。
+            </p>
+          </div>
+
+          <!-- 可點擊互動之 SVG 動作示範圖卡 -->
+          <div id="selfScreeningIllustrationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <!-- 由 JS 動態渲染 5 張互動式 SVG 圖卡 -->
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 分頁三：高雄育兒資源 / 臨托 / 公托與篩檢機構查詢                   -->
+      <!-- =================================================================== -->
+      <section id="panel-resources" class="parent-panel hidden animate-fade-up space-y-4">
+        <!-- 搜尋與篩選控制區 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sand space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-cocoa">
+                🏡 高雄市育兒資源 / 臨托 / 公托與篩檢機構查詢
+              </h2>
+              <p class="text-xs sm:text-sm text-cocoa-muted mt-0.5">
+                整合高雄市親子館、定點臨托、公共托嬰中心、衛生所兒童發展篩檢及兒童發展聯合評估醫院。<span class="block text-[11px] text-cocoa-subtle mt-0.5">資料依高雄市政府官方公告整理（查核日：2026-11-26）；開放時間與收托名額常有異動，出發前請先來電確認。</span>
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="filterByBabyDistrict()"
+              class="btn-touch shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-apricot-light hover:bg-apricot text-apricot-dark hover:text-white font-extrabold text-xs sm:text-sm border border-apricot-border cursor-pointer"
+            >
+              <span>📍 切換至寶寶居住區（<span class="js-baby-district">三民區</span>）</span>
+            </button>
+          </div>
+
+          <!-- 官方資源橫幅 -->
+          <div class="p-3.5 rounded-2xl bg-sage-light/80 border border-sage-border space-y-2.5">
+            <p class="text-xs sm:text-sm font-bold text-cocoa leading-relaxed">
+              🏥 <strong>高雄市未滿7歲幼兒雙層級發展守護：</strong>提供「免費兒童發展篩檢」及「兒童發展聯合評估」服務機構，家長可依孩子的發展狀況選擇篩檢院所或進一步的評估醫院。全市兒童發展篩檢合約診所眾多，完整名單請見衛生局公告。
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://health.kcg.gov.tw/News_Content.aspx?n=A354A5298C8A4AA8&sms=26BD5515159837CE&s=9CC22DA513EEF238" target="_blank" rel="noopener noreferrer" class="btn-touch px-3.5 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-extrabold text-center">衛生局篩檢／聯評機構名單 ↗</a>
+              <a href="https://early.kcg.gov.tw/" target="_blank" rel="noopener noreferrer" class="btn-touch px-3.5 py-2 rounded-xl bg-white hover:bg-sand text-sage-dark border border-sage-border text-xs font-extrabold text-center">高雄市早期療育綜合服務網 ↗</a>
+              <a href="https://khchildcare.kcg.gov.tw/" target="_blank" rel="noopener noreferrer" class="btn-touch px-3.5 py-2 rounded-xl bg-white hover:bg-sand text-sage-dark border border-sage-border text-xs font-extrabold text-center">雄愛生囡仔 FUN心育兒資源網 ↗</a>
+            </div>
+          </div>
+
+          <!-- 服務類別膠囊按鈕 -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-res-cat="all" onclick="setResourceCategory('all')" class="res-cat-btn btn-touch shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              全部機構
+            </button>
+            <button type="button" data-res-cat="center" onclick="setResourceCategory('center')" class="res-cat-btn btn-touch shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              🧸 親子館
+            </button>
+            <button type="button" data-res-cat="respite" onclick="setResourceCategory('respite')" class="res-cat-btn btn-touch shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              ⏱️ 定點臨托
+            </button>
+            <button type="button" data-res-cat="public" onclick="setResourceCategory('public')" class="res-cat-btn btn-touch shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              🏫 公共托嬰中心/公托
+            </button>
+            <button type="button" data-res-cat="clinic" onclick="setResourceCategory('clinic')" class="res-cat-btn btn-touch shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              🩺 衛生所兒童發展篩檢
+            </button>
+            <button type="button" data-res-cat="hospital" onclick="setResourceCategory('hospital')" class="res-cat-btn btn-touch shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer">
+              🏥 兒童發展聯合評估醫院
+            </button>
+          </div>
+
+          <!-- 行政區下拉 + 關鍵字搜尋 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="selectResourceDistrict" class="sr-only">選擇行政區</label>
+              <select
+                id="selectResourceDistrict"
+                onchange="renderResourcesList()"
+                class="w-full px-4 py-3 rounded-2xl bg-cream border border-apricot-border text-base sm:text-sm font-bold text-cocoa focus:outline-none focus:ring-2 focus:ring-apricot cursor-pointer"
+              >
+                <option value="all">🗺️ 高雄市全區（顯示全部）</option>
+                <!-- 其餘行政區由 JS 依資料自動產生 -->
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="inputResourceKeyword" class="sr-only">搜尋據點名稱或地址</label>
+              <input
+                id="inputResourceKeyword"
+                oninput="renderResourcesList()"
+                type="search"
+                enterkeyhint="search"
+                placeholder="🔍 輸入機構名稱、路名或關鍵字（例如：臨托、發展篩檢、聯合評估、親子館）..."
+                class="w-full px-4 py-3 rounded-2xl bg-cream border border-apricot-border text-base sm:text-sm font-medium text-cocoa focus:outline-none focus:ring-2 focus:ring-apricot"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- 查詢筆數統計 -->
+        <div class="flex items-center justify-between px-1">
+          <p id="resourceCountText" class="text-xs sm:text-sm font-bold text-cocoa-muted">
+            載入中…
+          </p>
+          <span class="text-xs text-cocoa-subtle">點擊電話可直接撥號預約</span>
+        </div>
+
+        <!-- 據點卡片列表 -->
+        <div id="resourcesListContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+    </main>
+
+    <!-- ==================== 手機版底部單手友善導覽列 ==================== -->
+    <nav aria-label="手機底部快速導覽" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-apricot-border shadow-lg no-print">
+      <div class="grid grid-cols-3 h-16 mb-[env(safe-area-inset-bottom)]">
+        <button
+          type="button"
+          data-tab="timeline"
+          onclick="switchParentTab('timeline')"
+          class="mobile-parent-tab-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="currentColor" fill-opacity=".14"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M12 18c-2.7-1.7-4-3.1-4-4.6a2 2 0 0 1 4-.8 2 2 0 0 1 4 .8c0 1.5-1.3 2.9-4 4.6z" fill="currentColor" stroke="none"/></svg>
+          <span>重要時間/日曆</span>
+        </button>
+        <button
+          type="button"
+          data-tab="screening"
+          onclick="switchParentTab('screening')"
+          class="mobile-parent-tab-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2.8" fill="currentColor" fill-opacity=".14"/><path d="M9.2 4.5V3.2h5.6v1.3"/><path d="M8.6 11.6l1.7 1.7 3.4-3.4M8.6 16.6h6.8"/></svg>
+          <span>0-3歲發展檢核</span>
+        </button>
+        <button
+          type="button"
+          data-tab="resources"
+          onclick="switchParentTab('resources')"
+          class="mobile-parent-tab-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 9.6V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.6" fill="currentColor" fill-opacity=".14"/><path d="M3 11.2 12 4l9 7.2"/><path d="M12 18c-2.7-1.7-4-3.1-4-4.6a2 2 0 0 1 4-.8 2 2 0 0 1 4 .8c0 1.5-1.3 2.9-4 4.6z" fill="currentColor" stroke="none"/></svg>
+          <span>育兒/臨托/篩檢</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== 彈窗 2：自行初篩動作圖解放大檢視 ==================== -->
+  <div
+    id="illustrationModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="illustrationModalTitle"
+    class="hidden fixed inset-0 z-50 bg-cocoa/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print"
+  >
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl border border-apricot-border animate-fade-up max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3 pb-2 border-b border-sand">
+        <div>
+          <span id="illModalAgeTag" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-apricot-light text-apricot-dark">
+            滿6個月核心動作
+          </span>
+          <h3 id="illustrationModalTitle" class="text-lg font-black text-cocoa mt-1">
+            動作名稱
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeIllustrationModal()"
+          class="w-9 h-9 rounded-full bg-sand hover:bg-apricot-light text-cocoa font-bold flex items-center justify-center cursor-pointer"
+          aria-label="關閉圖解"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 放大 SVG 圖示容器 -->
+      <div id="illModalSvgBox" class="bg-cream rounded-2xl p-4 border border-sand flex items-center justify-center"></div>
+
+      <!-- 居家測試步驟與觀察重點 -->
+      <div class="space-y-2.5 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-2xl bg-sage-light/70 border border-sage-border space-y-1">
+          <div class="font-extrabold text-sage-dark">✅ 居家測試方法與通過標準：</div>
+          <p id="illModalPassDesc" class="text-cocoa leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-coral-light/70 border border-coral-border space-y-1">
+          <div class="font-extrabold text-coral-dark">⚠️ 需留意之發展警訊（落在網底）：</div>
+          <p id="illModalWarnDesc" class="text-cocoa leading-relaxed"></p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeIllustrationModal()"
+        class="btn-touch w-full py-3 rounded-2xl bg-apricot-dark text-white font-extrabold text-sm cursor-pointer"
+      >
+        我了解了，關閉圖解
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 輕量級吐司通知 ==================== -->
+  <div
+    id="toastContainer"
+    aria-live="polite"
+    class="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 right-4 left-4 md:left-auto md:max-w-sm z-50 pointer-events-none flex flex-col gap-2 no-print"
+  ></div>
+
+  <!-- ==================== 核心應用程式邏輯 (JavaScript) ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. 本地儲存鍵值與預設狀態（預設出生日期為距今 6 個月又 10 天前）
+     *************************************************************************/
+    const STORAGE_KEYS = {
+      PROFILE: 'kh_baby_profile_0_3_v1',
+      TIMELINE_DONE: 'kh_baby_timeline_done_0_3_v1',
+      SCREENING_ANSWERS: 'kh_baby_screening_answers_taipei2_v2',
+      LANG: 'kh_baby_lang_v1',
+      SUBMITTED: 'kh_baby_submitted_cases_v1'
+    };
+
+    const KH_OFFICIAL_SCREENING_URL = 'https://health.kcg.gov.tw/News_Content.aspx?n=A354A5298C8A4AA8&sms=26BD5515159837CE&s=9CC22DA513EEF238';
+
+    function getDefaultBirthDateStr() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate() - 10);
+      const yyyy = target.getFullYear();
+      const mm = String(target.getMonth() + 1).padStart(2, '0');
+      const dd = String(target.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    let appState = {
+      lang: 'zh',
+      activeParentTab: 'timeline', // 'timeline' | 'screening' | 'resources'
+      timelineFilter: 'all',
+      activeStageId: '6m',
+      resourceCategory: 'all',
+      profile: {
+        name: '小橘子',
+        birthDate: getDefaultBirthDateStr(),
+        district: '三民區'
+      },
+      timelineDone: {},
+      screeningAnswers: {},
+      submittedCases: []
+    };
+
+    /*************************************************************************
+     * 2. 多語系（人工翻譯）字典：疫苗時程、檢核規則、轉介提醒等關鍵資訊
+     *    其餘頁面內容於選擇外語時由 Google 翻譯即時翻譯（僅供參考）
+     *************************************************************************/
+    const SUPPORTED_LANGS = ['zh', 'en', 'vi', 'id', 'th'];
+    const LANG_META = {
+      zh: { name: '中文', flag: '🇹🇼', html: 'zh-Hant-TW', google: '' },
+      en: { name: 'English', flag: '🇬🇧', html: 'en', google: 'en' },
+      vi: { name: 'Tiếng Việt', flag: '🇻🇳', html: 'vi', google: 'vi' },
+      id: { name: 'Bahasa Indonesia', flag: '🇮🇩', html: 'id', google: 'id' },
+      th: { name: 'ภาษาไทย', flag: '🇹🇭', html: 'th', google: 'th' }
+    };
+
+    // 疾管署官方多語「現行兒童預防接種時程表」（中文為 116.01 版；外語版為 115.09 版，尚未列入公費輪狀病毒疫苗）
+    const CDC_SCHEDULE_PAGE = 'https://www.cdc.gov.tw/Category/Page/TxRW-x3WzvPhvEtxM628GA';
+    const CDC_SCHEDULE_PDF = {
+      zh: 'https://www.cdc.gov.tw/File/Get/MxdbbEg1wzzw8nzM0dU7XA',
+      en: 'https://www.cdc.gov.tw/File/Get/PvRwwFdkXUOitbpulq7mtQ',
+      vi: 'https://www.cdc.gov.tw/File/Get/g5wVlRPGAewXh0XdqzmZWA',
+      id: 'https://www.cdc.gov.tw/File/Get/6egj70P660ezNEeOWBV4dA',
+      th: 'https://www.cdc.gov.tw/File/Get/QYLuQIJNiK944X7R1EEQbA'
+    };
+    const TAIPEI_CHECKLIST_PAGE = 'https://health.gov.taipei/News_Content.aspx?n=890BB287E6A590F0&sms=FEDD3204A66CD37D&s=341720F573D7CFC9';
+
+    const I18N = {
+      mtNotice: {
+        zh: '',
+        en: 'Vaccine schedule and key safety messages on this page were translated by our team. Other content is machine-translated by Google for reference only — if in doubt, follow the Chinese original or ask health staff.',
+        vi: 'Lịch tiêm chủng và các thông báo an toàn quan trọng trên trang này do chúng tôi dịch. Các nội dung khác được Google dịch máy, chỉ mang tính tham khảo — nếu chưa rõ, vui lòng theo bản tiếng Trung hoặc hỏi nhân viên y tế.',
+        id: 'Jadwal vaksinasi dan pesan keselamatan penting di halaman ini diterjemahkan oleh tim kami. Konten lainnya diterjemahkan mesin oleh Google dan hanya sebagai referensi — jika ragu, ikuti teks asli bahasa Mandarin atau tanyakan petugas kesehatan.',
+        th: 'ตารางวัคซีนและข้อความสำคัญด้านความปลอดภัยในหน้านี้แปลโดยทีมงานของเรา เนื้อหาอื่นแปลด้วยเครื่องโดย Google เพื่อใช้อ้างอิงเท่านั้น หากไม่แน่ใจ โปรดยึดตามต้นฉบับภาษาจีนหรือสอบถามเจ้าหน้าที่สาธารณสุข'
+      },
+      officialSchedule: {
+        zh: '📄 疾管署官方「現行兒童預防接種時程表」(116.01 版 PDF)',
+        en: '📄 Official Taiwan CDC childhood vaccination schedule (English PDF)',
+        vi: '📄 Lịch tiêm chủng trẻ em chính thức của CDC Đài Loan (PDF tiếng Việt)',
+        id: '📄 Jadwal imunisasi anak resmi CDC Taiwan (PDF bahasa Indonesia)',
+        th: '📄 ตารางการให้วัคซีนเด็กอย่างเป็นทางการของ CDC ไต้หวัน (PDF ภาษาไทย)'
+      },
+      scheduleVersionNote: {
+        zh: '本時程依疾管署 116.01 版整理（含 116 年 1 月 1 日起公費輪狀病毒疫苗）。實際接種請以兒童健康手冊及接種院所說明為準。',
+        en: 'Based on the Taiwan CDC schedule (version 116.01, Jan 2027), including publicly funded rotavirus vaccine from 1 Jan 2027. The English PDF is the 115.09 version and does not yet list rotavirus. Always follow your Child Health Booklet and the clinic.',
+        vi: 'Dựa trên lịch của CDC Đài Loan (bản 116.01, tháng 1/2027), bao gồm vắc-xin rota miễn phí từ ngày 1/1/2027. Bản PDF tiếng Việt là bản 115.09, chưa có vắc-xin rota. Vui lòng luôn làm theo Sổ tay sức khỏe trẻ em và hướng dẫn của cơ sở tiêm chủng.',
+        id: 'Berdasarkan jadwal CDC Taiwan (versi 116.01, Januari 2027), termasuk vaksin rotavirus gratis mulai 1 Januari 2027. PDF bahasa Indonesia adalah versi 115.09 dan belum mencantumkan rotavirus. Selalu ikuti Buku Kesehatan Anak dan petunjuk klinik.',
+        th: 'อ้างอิงตารางของ CDC ไต้หวัน (ฉบับ 116.01 มกราคม 2027) รวมวัคซีนโรต้าที่รัฐให้ฟรีตั้งแต่ 1 ม.ค. 2027 ไฟล์ PDF ภาษาไทยเป็นฉบับ 115.09 ซึ่งยังไม่มีวัคซีนโรต้า โปรดปฏิบัติตามสมุดสุขภาพเด็กและคำแนะนำของสถานพยาบาลเสมอ'
+      },
+      suggestedDate: { zh: '建議日期', en: 'Suggested date', vi: 'Ngày đề xuất', id: 'Tanggal yang disarankan', th: 'วันที่แนะนำ' },
+      vaccineTag: { zh: '💉 預防針', en: '💉 Vaccine', vi: '💉 Tiêm chủng', id: '💉 Vaksin', th: '💉 วัคซีน' },
+      screeningTag: { zh: '📋 發展檢核', en: '📋 Development check', vi: '📋 Kiểm tra phát triển', id: '📋 Cek perkembangan', th: '📋 ตรวจพัฒนาการ' },
+      doneLabel: { zh: '✓ 已完成', en: '✓ Done', vi: '✓ Đã xong', id: '✓ Selesai', th: '✓ เสร็จแล้ว' },
+      todoLabel: { zh: '○ 待完成', en: '○ To do', vi: '○ Chưa làm', id: '○ Belum', th: '○ ยังไม่ทำ' },
+      focusLabel: { zh: '🌟 近期重點', en: '🌟 Coming up', vi: '🌟 Sắp đến', id: '🌟 Segera', th: '🌟 ใกล้ถึงกำหนด' },
+      ruleText: {
+        zh: '有任何 2 題答案圈選在網底欄內，或有題號前有★之任何 1 題答案圈選在網底欄內，或填寫人認為兒童有其他不尋常的功能或行為表現，請帶孩子至醫療院所做進一步檢查。(資料來源：臺北市學齡前兒童發展檢核表 Taipei-II)',
+        en: 'If ANY 2 answers fall in the shaded boxes, or ANY 1 answer to an item marked ★ falls in a shaded box, or you feel your child has other unusual functions or behaviours, please take your child to a medical facility for further assessment. (Source: Taipei-II Preschool Child Development Checklist, Taipei City)',
+        vi: 'Nếu có BẤT KỲ 2 câu trả lời rơi vào ô tô đậm, hoặc BẤT KỲ 1 câu có dấu ★ rơi vào ô tô đậm, hoặc người điền thấy trẻ có chức năng hay hành vi bất thường khác, vui lòng đưa trẻ đến cơ sở y tế để kiểm tra thêm. (Nguồn: Bảng kiểm tra phát triển trẻ mầm non Taipei-II, thành phố Đài Bắc)',
+        id: 'Jika ADA 2 jawaban yang jatuh di kotak berarsir, atau ADA 1 jawaban pada butir bertanda ★ yang jatuh di kotak berarsir, atau Anda merasa anak memiliki fungsi atau perilaku tidak biasa lainnya, bawalah anak ke fasilitas kesehatan untuk pemeriksaan lanjutan. (Sumber: Daftar periksa perkembangan anak prasekolah Taipei-II, Kota Taipei)',
+        th: 'หากมีคำตอบใดก็ได้ 2 ข้อตกอยู่ในช่องแรเงา หรือข้อที่มีเครื่องหมาย ★ ข้อใดข้อหนึ่งตกอยู่ในช่องแรเงา หรือผู้กรอกเห็นว่าเด็กมีการทำงานหรือพฤติกรรมผิดปกติอื่น ๆ โปรดพาเด็กไปตรวจเพิ่มเติมที่สถานพยาบาล (ที่มา: แบบคัดกรองพัฒนาการเด็กก่อนวัยเรียน Taipei-II ของเมืองไทเป)'
+      },
+      concernLabel: {
+        zh: '我（填寫人）認為孩子有其他不尋常的功能或行為表現',
+        en: 'I (the person filling this in) feel my child has other unusual functions or behaviours',
+        vi: 'Tôi (người điền) thấy trẻ có chức năng hoặc hành vi bất thường khác',
+        id: 'Saya (pengisi) merasa anak memiliki fungsi atau perilaku tidak biasa lainnya',
+        th: 'ฉัน (ผู้กรอก) เห็นว่าเด็กมีการทำงานหรือพฤติกรรมผิดปกติอื่น ๆ'
+      },
+      retestNote: {
+        zh: '此題註記「滿{m}個月90%通過」：孩子未滿{m}個月時若未通過，暫不列入判定，請於滿{m}個月時再測一次。',
+        en: 'This item is marked "90% pass by {m} months": if your child is under {m} months and has not passed, it is not counted yet — please check again at {m} months.',
+        vi: 'Câu này ghi chú "90% trẻ đạt khi đủ {m} tháng": nếu trẻ chưa đủ {m} tháng và chưa đạt, tạm chưa tính — vui lòng kiểm tra lại khi trẻ đủ {m} tháng.',
+        id: 'Butir ini bertanda "90% lulus pada usia {m} bulan": jika anak belum berusia {m} bulan dan belum lulus, belum dihitung — periksa lagi saat anak berusia {m} bulan.',
+        th: 'ข้อนี้ระบุว่า "เด็ก 90% ทำได้เมื่ออายุครบ {m} เดือน" หากเด็กอายุยังไม่ครบ {m} เดือนและยังทำไม่ได้ จะยังไม่นับ โปรดตรวจซ้ำเมื่ออายุครบ {m} เดือน'
+      },
+      failTitle: {
+        zh: '提醒您：寶寶有部分項目未通過初步檢核，請帶寶寶到醫療院所做進一步檢查！',
+        en: 'Please note: some items did not pass this check. Please take your baby to a medical facility for further assessment.',
+        vi: 'Lưu ý: một số mục chưa đạt trong lần kiểm tra này. Vui lòng đưa bé đến cơ sở y tế để được đánh giá thêm.',
+        id: 'Perhatian: beberapa butir belum lulus pada pemeriksaan ini. Silakan bawa bayi Anda ke fasilitas kesehatan untuk penilaian lebih lanjut.',
+        th: 'โปรดทราบ: มีบางข้อที่ยังไม่ผ่านการคัดกรองครั้งนี้ โปรดพาลูกไปรับการประเมินเพิ่มเติมที่สถานพยาบาล'
+      },
+      failBody: {
+        zh: '0 至 3 歲是大腦發展最快、可塑性最高的早期療育黃金期。高雄市提供未滿 7 歲兒童免費發展篩檢與兒童發展聯合評估；不確定該去哪裡，可直接撥打下方早療通報轉介中心電話（中文服務，可請家人或通譯協助）。',
+        en: 'Ages 0–3 are the golden period for early intervention, when the brain develops fastest. Kaohsiung offers free developmental screening and joint developmental assessment for children under 7. If you are not sure where to go, call an early intervention centre below (service in Chinese — a family member or interpreter can help).',
+        vi: 'Từ 0–3 tuổi là giai đoạn vàng cho can thiệp sớm, khi não bộ phát triển nhanh nhất. Cao Hùng cung cấp sàng lọc phát triển miễn phí và đánh giá phát triển liên ngành cho trẻ dưới 7 tuổi. Nếu chưa biết đi đâu, hãy gọi trung tâm can thiệp sớm bên dưới (phục vụ bằng tiếng Trung — người nhà hoặc phiên dịch có thể hỗ trợ).',
+        id: 'Usia 0–3 tahun adalah masa emas intervensi dini, saat otak berkembang paling cepat. Kaohsiung menyediakan skrining perkembangan gratis dan penilaian perkembangan terpadu untuk anak di bawah 7 tahun. Jika tidak yakin harus ke mana, hubungi pusat intervensi dini di bawah (layanan dalam bahasa Mandarin — keluarga atau penerjemah dapat membantu).',
+        th: 'ช่วงอายุ 0–3 ปีเป็นช่วงทองของการช่วยเหลือระยะแรก เพราะสมองพัฒนาเร็วที่สุด เกาสงมีบริการคัดกรองพัฒนาการฟรีและการประเมินพัฒนาการร่วมแบบสหวิชาชีพสำหรับเด็กอายุต่ำกว่า 7 ปี หากไม่แน่ใจว่าจะไปที่ไหน โทรหาศูนย์ช่วยเหลือระยะแรกด้านล่างได้ (ให้บริการภาษาจีน — ญาติหรือล่ามช่วยได้)'
+      },
+      passTitle: {
+        zh: '本階段初步檢核符合發展預期！請繼續依時程定期檢核。',
+        en: 'This stage looks on track! Keep checking at each scheduled age.',
+        vi: 'Giai đoạn này phát triển đúng như mong đợi! Hãy tiếp tục kiểm tra theo lịch.',
+        id: 'Tahap ini sesuai perkembangan yang diharapkan! Terus periksa sesuai jadwal.',
+        th: 'ช่วงนี้พัฒนาการเป็นไปตามที่คาดหวัง! โปรดตรวจต่อตามกำหนดทุกช่วงอายุ'
+      },
+      callCenters: { zh: '📞 撥打早療諮詢專線', en: '📞 Call early intervention hotline', vi: '📞 Gọi đường dây can thiệp sớm', id: '📞 Hubungi layanan intervensi dini', th: '📞 โทรสายด่วนช่วยเหลือระยะแรก' },
+      figureNote: {
+        zh: '圖示為示意，與官方紙本檢核表圖案不同；可列印官方檢核表實地測試。',
+        en: 'Pictures are illustrative and differ from the official paper checklist; you may print the official checklist for testing.',
+        vi: 'Hình minh họa khác với bảng kiểm tra giấy chính thức; có thể in bảng chính thức để kiểm tra.',
+        id: 'Gambar hanya ilustrasi dan berbeda dari daftar periksa resmi; Anda dapat mencetak daftar periksa resmi untuk pengujian.',
+        th: 'ภาพเป็นเพียงภาพประกอบซึ่งต่างจากแบบคัดกรองกระดาษฉบับทางการ สามารถพิมพ์แบบคัดกรองทางการมาใช้ทดสอบได้'
+      }
+    };
+
+    function t(key, vars) {
+      const entry = I18N[key];
+      if (!entry) return key;
+      let s = entry[appState.lang] || entry.zh;
+      if (vars) Object.entries(vars).forEach(([k, v]) => { s = s.split(`{${k}}`).join(v); });
+      return s;
+    }
+
+    function ageLabelText(months) {
+      const L = appState.lang;
+      if (months === 0) return { zh: '出生24小時內', en: 'Within 24 hours of birth', vi: 'Trong 24 giờ sau sinh', id: 'Dalam 24 jam setelah lahir', th: 'ภายใน 24 ชม. หลังคลอด' }[L];
+      const y = Math.floor(months / 12), m = months % 12;
+      if (L === 'zh') return `滿${months}個月` + (y ? `（${y}歲${m ? m + '個月' : ''}）` : '');
+      if (L === 'en') return `At ${months} months`;
+      if (L === 'vi') return `${months} tháng tuổi`;
+      if (L === 'id') return `Usia ${months} bulan`;
+      return `อายุ ${months} เดือน`;
+    }
+
+    const LOC = {
+      birth: { zh: '接生醫療院所', en: 'Birth hospital/clinic', vi: 'Cơ sở y tế nơi sinh', id: 'Rumah sakit/klinik tempat bersalin', th: 'สถานพยาบาลที่คลอด' },
+      clinic: { zh: '高雄市預防接種合約醫療院所／衛生所', en: 'Contracted vaccination clinics / public health centres in Kaohsiung', vi: 'Cơ sở tiêm chủng có hợp đồng / trạm y tế tại Cao Hùng', id: 'Klinik vaksinasi kontrak / puskesmas di Kaohsiung', th: 'สถานพยาบาลที่ทำสัญญาฉีดวัคซีน / สถานีอนามัยในเกาสง' },
+      home: { zh: '居家線上檢核 ＋ 兒童發展篩檢院所', en: 'At-home checklist + developmental screening clinics', vi: 'Tự kiểm tra tại nhà + cơ sở sàng lọc phát triển', id: 'Cek di rumah + klinik skrining perkembangan', th: 'ตรวจเองที่บ้าน + สถานพยาบาลคัดกรองพัฒนาการ' }
+    };
+
+    /*************************************************************************
+     * 3. 0-3歲預防接種時程（依疾管署「我國現行兒童預防接種時程」116.01 版）
+     *    ＋ 9 階段發展檢核（依臺北市學齡前兒童發展檢核表 Taipei-II）
+     *************************************************************************/
+    const V = (zh, en, vi, id, th) => ({ zh, en, vi, id, th });
+    const TIMELINE_MASTER_DATA = [
+      {
+        id: 'vac_0m_hepb1', type: 'vaccine', monthsOffset: 0, loc: 'birth',
+        title: V('B型肝炎疫苗 第1劑', 'Hepatitis B vaccine – dose 1', 'Vắc-xin viêm gan B – mũi 1', 'Vaksin Hepatitis B – dosis 1', 'วัคซีนไวรัสตับอักเสบบี – เข็มที่ 1'),
+        subtitle: V('出生後24小時內儘速接種。母親為B型肝炎帶原者，請依醫師指示同時接種B型肝炎免疫球蛋白（HBIG）。',
+          'Give as soon as possible within 24 hours of birth. If the mother is a hepatitis B carrier, the baby should also receive hepatitis B immunoglobulin (HBIG) as instructed by the doctor.',
+          'Tiêm càng sớm càng tốt trong vòng 24 giờ sau sinh. Nếu mẹ mang virus viêm gan B, bé cần tiêm thêm globulin miễn dịch viêm gan B (HBIG) theo chỉ định của bác sĩ.',
+          'Diberikan secepatnya dalam 24 jam setelah lahir. Jika ibu adalah pembawa hepatitis B, bayi juga perlu mendapat imunoglobulin hepatitis B (HBIG) sesuai petunjuk dokter.',
+          'ฉีดโดยเร็วที่สุดภายใน 24 ชั่วโมงหลังคลอด หากแม่เป็นพาหะไวรัสตับอักเสบบี ทารกควรได้รับอิมมูโนโกลบูลินไวรัสตับอักเสบบี (HBIG) ตามคำแนะนำของแพทย์ด้วย')
+      },
+      {
+        id: 'vac_1m_hepb2', type: 'vaccine', monthsOffset: 1, loc: 'clinic',
+        title: V('B型肝炎疫苗 第2劑', 'Hepatitis B vaccine – dose 2', 'Vắc-xin viêm gan B – mũi 2', 'Vaksin Hepatitis B – dosis 2', 'วัคซีนไวรัสตับอักเสบบี – เข็มที่ 2'),
+        subtitle: V('請攜帶兒童健康手冊與健保卡。', 'Bring the Child Health Booklet and NHI card.', 'Mang theo Sổ tay sức khỏe trẻ em và thẻ bảo hiểm y tế.', 'Bawa Buku Kesehatan Anak dan kartu asuransi kesehatan (NHI).', 'นำสมุดสุขภาพเด็กและบัตรประกันสุขภาพ (NHI) มาด้วย')
+      },
+      {
+        id: 'vac_2m_5in1_pcv1', type: 'vaccine', monthsOffset: 2, loc: 'clinic',
+        title: V('五合一疫苗 第1劑 ＋ 13價結合型肺炎鏈球菌疫苗 第1劑',
+          '5-in-1 vaccine (DTaP-Hib-IPV) dose 1 + PCV13 dose 1',
+          'Vắc-xin 5 trong 1 (DTaP-Hib-IPV) mũi 1 + phế cầu PCV13 mũi 1',
+          'Vaksin 5-in-1 (DTaP-Hib-IPV) dosis 1 + PCV13 dosis 1',
+          'วัคซีนรวม 5 โรค (DTaP-Hib-IPV) เข็มที่ 1 + วัคซีนนิวโมคอคคัส PCV13 เข็มที่ 1'),
+        subtitle: V('五合一：白喉、破傷風、非細胞性百日咳、b型嗜血桿菌、不活化小兒麻痺。',
+          '5-in-1 protects against diphtheria, tetanus, pertussis, Hib and polio.',
+          'Vắc-xin 5 trong 1 phòng bạch hầu, uốn ván, ho gà, Hib và bại liệt.',
+          'Vaksin 5-in-1 melindungi dari difteri, tetanus, pertusis, Hib, dan polio.',
+          'วัคซีนรวม 5 โรค ป้องกันคอตีบ บาดทะยัก ไอกรน ฮิบ และโปลิโอ')
+      },
+      { id: 'vac_2m_rota1', type: 'vaccine', monthsOffset: 2, loc: 'clinic', rota: 1 },
+      {
+        id: 'vac_4m_5in1_pcv2', type: 'vaccine', monthsOffset: 4, loc: 'clinic',
+        title: V('五合一疫苗 第2劑 ＋ 13價結合型肺炎鏈球菌疫苗 第2劑',
+          '5-in-1 vaccine (DTaP-Hib-IPV) dose 2 + PCV13 dose 2',
+          'Vắc-xin 5 trong 1 (DTaP-Hib-IPV) mũi 2 + phế cầu PCV13 mũi 2',
+          'Vaksin 5-in-1 (DTaP-Hib-IPV) dosis 2 + PCV13 dosis 2',
+          'วัคซีนรวม 5 โรค (DTaP-Hib-IPV) เข็มที่ 2 + วัคซีนนิวโมคอคคัส PCV13 เข็มที่ 2'),
+        subtitle: V('PCV13 第1、2劑間隔至少8週。', 'PCV13 doses 1 and 2 must be at least 8 weeks apart.', 'Mũi 1 và mũi 2 PCV13 cách nhau ít nhất 8 tuần.', 'Dosis 1 dan 2 PCV13 berjarak minimal 8 minggu.', 'PCV13 เข็มที่ 1 และ 2 ต้องห่างกันอย่างน้อย 8 สัปดาห์')
+      },
+      { id: 'vac_4m_rota2', type: 'vaccine', monthsOffset: 4, loc: 'clinic', rota: 2 },
+      {
+        id: 'vac_5m_bcg', type: 'vaccine', monthsOffset: 5, loc: 'clinic',
+        title: V('卡介苗（BCG）', 'BCG vaccine', 'Vắc-xin BCG (phòng lao)', 'Vaksin BCG', 'วัคซีนบีซีจี (BCG)'),
+        subtitle: V('出生滿5個月接種，建議接種時間為出生滿5至8個月。',
+          'Given from 5 months of age; recommended between 5 and 8 months.',
+          'Tiêm khi trẻ đủ 5 tháng; khuyến nghị trong khoảng 5–8 tháng tuổi.',
+          'Diberikan mulai usia 5 bulan; dianjurkan antara usia 5–8 bulan.',
+          'ฉีดเมื่ออายุครบ 5 เดือน แนะนำให้ฉีดระหว่างอายุ 5–8 เดือน')
+      },
+      {
+        id: 'vac_6m_hepb3_5in1', type: 'vaccine', monthsOffset: 6, loc: 'clinic',
+        title: V('B型肝炎疫苗 第3劑 ＋ 五合一疫苗 第3劑',
+          'Hepatitis B vaccine dose 3 + 5-in-1 vaccine dose 3',
+          'Vắc-xin viêm gan B mũi 3 + vắc-xin 5 trong 1 mũi 3',
+          'Vaksin Hepatitis B dosis 3 + vaksin 5-in-1 dosis 3',
+          'วัคซีนไวรัสตับอักเสบบี เข็มที่ 3 + วัคซีนรวม 5 โรค เข็มที่ 3'),
+        subtitle: V('請攜帶兒童健康手冊與健保卡。', 'Bring the Child Health Booklet and NHI card.', 'Mang theo Sổ tay sức khỏe trẻ em và thẻ bảo hiểm y tế.', 'Bawa Buku Kesehatan Anak dan kartu NHI.', 'นำสมุดสุขภาพเด็กและบัตร NHI มาด้วย')
+      },
+      { id: 'vac_6m_rota3', type: 'vaccine', monthsOffset: 6, loc: 'clinic', rota: 3 },
+      {
+        id: 'vac_6m_flu', type: 'vaccine', monthsOffset: 6, loc: 'clinic',
+        title: V('流感疫苗（滿6個月起，每年接種）', 'Influenza vaccine (from 6 months, every year)', 'Vắc-xin cúm (từ 6 tháng tuổi, hằng năm)', 'Vaksin influenza (mulai 6 bulan, setiap tahun)', 'วัคซีนไข้หวัดใหญ่ (ตั้งแต่อายุ 6 เดือน ทุกปี)'),
+        subtitle: V('於每年公費流感疫苗接種期間接種。9歲以下初次接種或3歲以下累計僅接種過1劑者，需接種2劑、間隔4週以上；其餘每年1劑。',
+          'Given during the yearly publicly funded flu vaccination campaign. Children under 9 receiving it for the first time, or under 3 who have had only 1 dose in total, need 2 doses at least 4 weeks apart; otherwise 1 dose each year.',
+          'Tiêm trong đợt tiêm cúm miễn phí hằng năm. Trẻ dưới 9 tuổi tiêm lần đầu, hoặc dưới 3 tuổi mới tiêm tổng cộng 1 mũi, cần tiêm 2 mũi cách nhau ít nhất 4 tuần; các trường hợp khác tiêm 1 mũi mỗi năm.',
+          'Diberikan selama program vaksinasi influenza gratis tahunan. Anak di bawah 9 tahun yang baru pertama kali divaksin, atau di bawah 3 tahun yang total baru mendapat 1 dosis, perlu 2 dosis berjarak minimal 4 minggu; selain itu 1 dosis setiap tahun.',
+          'ฉีดในช่วงรณรงค์ฉีดวัคซีนไข้หวัดใหญ่ฟรีประจำปี เด็กอายุต่ำกว่า 9 ปีที่ฉีดครั้งแรก หรืออายุต่ำกว่า 3 ปีที่เคยฉีดรวมเพียง 1 เข็ม ต้องฉีด 2 เข็มห่างกันอย่างน้อย 4 สัปดาห์ กรณีอื่นฉีดปีละ 1 เข็ม')
+      },
+      {
+        id: 'vac_12m_mmr_var_pcv3', type: 'vaccine', monthsOffset: 12, loc: 'clinic',
+        title: V('麻疹腮腺炎德國麻疹混合疫苗（MMR）第1劑 ＋ 水痘疫苗 ＋ 13價肺炎鏈球菌疫苗 第3劑',
+          'MMR vaccine dose 1 + varicella (chickenpox) vaccine + PCV13 dose 3',
+          'Vắc-xin MMR (sởi, quai bị, rubella) mũi 1 + vắc-xin thủy đậu + PCV13 mũi 3',
+          'Vaksin MMR (campak, gondongan, rubella) dosis 1 + vaksin varisela (cacar air) + PCV13 dosis 3',
+          'วัคซีน MMR (หัด คางทูม หัดเยอรมัน) เข็มที่ 1 + วัคซีนอีสุกอีใส + PCV13 เข็มที่ 3'),
+        subtitle: V('PCV13 第3劑於滿12至15個月間接種。MMR 與水痘疫苗可同時接種；若未同時接種，須間隔至少28天。',
+          'PCV13 dose 3 is given between 12 and 15 months. MMR and varicella can be given on the same day; if not, they must be at least 28 days apart.',
+          'PCV13 mũi 3 tiêm trong khoảng 12–15 tháng tuổi. MMR và thủy đậu có thể tiêm cùng ngày; nếu không, phải cách nhau ít nhất 28 ngày.',
+          'PCV13 dosis 3 diberikan pada usia 12–15 bulan. MMR dan varisela boleh diberikan di hari yang sama; jika tidak, harus berjarak minimal 28 hari.',
+          'PCV13 เข็มที่ 3 ฉีดระหว่างอายุ 12–15 เดือน วัคซีน MMR และอีสุกอีใสฉีดวันเดียวกันได้ หากไม่ได้ฉีดพร้อมกันต้องห่างกันอย่างน้อย 28 วัน')
+      },
+      {
+        id: 'vac_15m_je1', type: 'vaccine', monthsOffset: 15, loc: 'clinic',
+        title: V('活性減毒嵌合型日本腦炎疫苗 第1劑', 'Japanese encephalitis vaccine (live chimeric) – dose 1', 'Vắc-xin viêm não Nhật Bản (sống giảm độc lực, tái tổ hợp) – mũi 1', 'Vaksin Japanese encephalitis (hidup, kimerik) – dosis 1', 'วัคซีนไข้สมองอักเสบเจอี ชนิดเชื้อเป็นลูกผสม – เข็มที่ 1'),
+        subtitle: V('出生滿15個月接種第1劑，間隔12個月接種第2劑。', 'Dose 1 at 15 months; dose 2 is given 12 months later.', 'Mũi 1 lúc 15 tháng tuổi; mũi 2 cách 12 tháng sau.', 'Dosis 1 pada usia 15 bulan; dosis 2 diberikan 12 bulan kemudian.', 'เข็มที่ 1 เมื่ออายุ 15 เดือน เข็มที่ 2 ห่างไป 12 เดือน')
+      },
+      {
+        id: 'vac_18m_5in1_hepa1', type: 'vaccine', monthsOffset: 18, loc: 'clinic',
+        title: V('五合一疫苗 第4劑 ＋ A型肝炎疫苗 第1劑', '5-in-1 vaccine dose 4 + Hepatitis A vaccine dose 1', 'Vắc-xin 5 trong 1 mũi 4 + vắc-xin viêm gan A mũi 1', 'Vaksin 5-in-1 dosis 4 + vaksin Hepatitis A dosis 1', 'วัคซีนรวม 5 โรค เข็มที่ 4 + วัคซีนไวรัสตับอักเสบเอ เข็มที่ 1'),
+        subtitle: V('A型肝炎疫苗自114年起改為滿18個月、27個月各接種1劑。', 'Since 2025, hepatitis A vaccine is given at 18 and 27 months.', 'Từ năm 2025, vắc-xin viêm gan A tiêm lúc 18 và 27 tháng tuổi.', 'Sejak 2025, vaksin Hepatitis A diberikan pada usia 18 dan 27 bulan.', 'ตั้งแต่ปี 2025 วัคซีนไวรัสตับอักเสบเอฉีดเมื่ออายุ 18 และ 27 เดือน')
+      },
+      {
+        id: 'vac_27m_je2_hepa2', type: 'vaccine', monthsOffset: 27, loc: 'clinic',
+        title: V('日本腦炎疫苗 第2劑 ＋ A型肝炎疫苗 第2劑', 'Japanese encephalitis vaccine dose 2 + Hepatitis A vaccine dose 2', 'Vắc-xin viêm não Nhật Bản mũi 2 + vắc-xin viêm gan A mũi 2', 'Vaksin Japanese encephalitis dosis 2 + vaksin Hepatitis A dosis 2', 'วัคซีนไข้สมองอักเสบเจอี เข็มที่ 2 + วัคซีนไวรัสตับอักเสบเอ เข็มที่ 2'),
+        subtitle: V('兩項疫苗可同時接種（分開不同部位）。滿5歲至入國小前另需接種 MMR 第2劑及四合一疫苗。',
+          'Both can be given on the same day (different sites). Between age 5 and starting primary school, MMR dose 2 and the 4-in-1 (DTaP-IPV) vaccine are also needed.',
+          'Có thể tiêm cùng ngày (khác vị trí). Từ 5 tuổi đến trước khi vào tiểu học cần tiêm thêm MMR mũi 2 và vắc-xin 4 trong 1 (DTaP-IPV).',
+          'Keduanya boleh diberikan di hari yang sama (lokasi suntik berbeda). Antara usia 5 tahun hingga masuk SD, juga perlu MMR dosis 2 dan vaksin 4-in-1 (DTaP-IPV).',
+          'ฉีดทั้งสองวัคซีนวันเดียวกันได้ (คนละตำแหน่ง) เมื่ออายุ 5 ปีถึงก่อนเข้าประถมต้องฉีด MMR เข็มที่ 2 และวัคซีนรวม 4 โรค (DTaP-IPV) ด้วย')
+      }
+    ];
+
+    // 輪狀病毒疫苗：116年1月1日起公費，對象為115年6月1日（含）以後出生
+    const ROTA_PUBLIC_BIRTH_FROM = '2026-06-01';
+    const ROTA_PUBLIC_START = '2027-01-01';
+    function buildRotaText(doseNo, targetDateStr) {
+      const eligible = appState.profile.birthDate >= ROTA_PUBLIC_BIRTH_FROM;
+      const beforeStart = targetDateStr < ROTA_PUBLIC_START;
+      const doseZh = { 1: '第1劑', 2: '第2劑', 3: '第3劑（僅3劑型）' }[doseNo];
+      const doseEn = { 1: 'dose 1', 2: 'dose 2', 3: 'dose 3 (3-dose type only)' }[doseNo];
+      const doseVi = { 1: 'liều 1', 2: 'liều 2', 3: 'liều 3 (chỉ loại 3 liều)' }[doseNo];
+      const doseId = { 1: 'dosis 1', 2: 'dosis 2', 3: 'dosis 3 (hanya tipe 3 dosis)' }[doseNo];
+      const doseTh = { 1: 'ครั้งที่ 1', 2: 'ครั้งที่ 2', 3: 'ครั้งที่ 3 (เฉพาะชนิด 3 ครั้ง)' }[doseNo];
+      if (eligible) {
+        const title = V(`輪狀病毒疫苗（口服）${doseZh}・公費`, `Rotavirus vaccine (oral) ${doseEn} – publicly funded`, `Vắc-xin rota (uống) ${doseVi} – miễn phí`, `Vaksin rotavirus (oral) ${doseId} – gratis`, `วัคซีนโรต้า (ชนิดหยอด) ${doseTh} – รัฐให้ฟรี`);
+        let subtitle = V('116年1月1日起公費，適用115年6月1日（含）以後出生者。2劑型於滿2、4個月；3劑型於滿2、4、6個月接種，劑型依接種院所提供。口服疫苗有接種年齡上限，請按時接種。',
+          'Publicly funded from 1 Jan 2027 for babies born on or after 1 Jun 2026. The 2-dose type is given at 2 and 4 months; the 3-dose type at 2, 4 and 6 months, depending on the clinic. Oral rotavirus vaccine has upper age limits, so please give it on time.',
+          'Miễn phí từ 1/1/2027 cho trẻ sinh từ ngày 1/6/2026 trở đi. Loại 2 liều uống lúc 2 và 4 tháng; loại 3 liều lúc 2, 4 và 6 tháng, tùy cơ sở tiêm chủng. Vắc-xin rota có giới hạn tuổi, vui lòng cho trẻ uống đúng hạn.',
+          'Gratis mulai 1 Jan 2027 untuk bayi yang lahir pada atau setelah 1 Jun 2026. Tipe 2 dosis diberikan pada usia 2 dan 4 bulan; tipe 3 dosis pada usia 2, 4, dan 6 bulan, tergantung klinik. Vaksin rotavirus oral memiliki batas usia, jadi berikan tepat waktu.',
+          'รัฐให้ฟรีตั้งแต่ 1 ม.ค. 2027 สำหรับทารกที่เกิดตั้งแต่ 1 มิ.ย. 2026 เป็นต้นไป ชนิด 2 ครั้งให้เมื่ออายุ 2 และ 4 เดือน ชนิด 3 ครั้งให้เมื่ออายุ 2, 4 และ 6 เดือน ขึ้นกับสถานพยาบาล วัคซีนโรต้ามีอายุสูงสุดที่ให้ได้ โปรดให้ตรงเวลา');
+        if (beforeStart) {
+          const extra = V('（此劑建議日期早於116年1月1日公費開始日，是否可用公費請先洽接種院所。）', ' (This dose falls before the 1 Jan 2027 start date — ask the clinic whether it can be publicly funded.)', ' (Liều này rơi vào trước ngày 1/1/2027 — vui lòng hỏi cơ sở tiêm chủng có được miễn phí không.)', ' (Dosis ini jatuh sebelum 1 Jan 2027 — tanyakan klinik apakah bisa gratis.)', ' (ครั้งนี้ตรงกับก่อนวันที่ 1 ม.ค. 2027 โปรดสอบถามสถานพยาบาลว่าใช้สิทธิ์ฟรีได้หรือไม่)');
+          Object.keys(subtitle).forEach(k => { subtitle[k] += extra[k]; });
+        }
+        return { title, subtitle };
+      }
+      return {
+        title: V(`輪狀病毒疫苗（口服）${doseZh}・自費選擇`, `Rotavirus vaccine (oral) ${doseEn} – optional, self-paid`, `Vắc-xin rota (uống) ${doseVi} – tự chọn, tự trả phí`, `Vaksin rotavirus (oral) ${doseId} – opsional, bayar sendiri`, `วัคซีนโรต้า (ชนิดหยอด) ${doseTh} – เลือกได้ ชำระเอง`),
+        subtitle: V('寶寶於115年6月1日前出生，不在公費對象內，可諮詢醫師是否自費接種。口服疫苗有接種年齡上限。',
+          'Your baby was born before 1 Jun 2026 and is not covered by the public programme; ask your doctor about self-paid vaccination. Oral rotavirus vaccine has upper age limits.',
+          'Bé sinh trước ngày 1/6/2026 nên không thuộc diện miễn phí; hãy hỏi bác sĩ về việc tiêm tự trả phí. Vắc-xin rota có giới hạn tuổi.',
+          'Bayi lahir sebelum 1 Jun 2026 sehingga tidak termasuk program gratis; tanyakan dokter tentang vaksinasi berbayar. Vaksin rotavirus oral memiliki batas usia.',
+          'ลูกเกิดก่อน 1 มิ.ย. 2026 จึงไม่อยู่ในโครงการฟรี ปรึกษาแพทย์เรื่องการฉีดแบบชำระเอง วัคซีนโรต้ามีอายุสูงสุดที่ให้ได้')
+      };
+    }
+
+    /*************************************************************************
+     * 3-1. 0-3 歲 9 階段兒童發展檢核題庫
+     *      依「臺北市學齡前兒童發展檢核表（Taipei-II）」逐題核對（2026-11-27）
+     *      shadedAnswer：落在網底的答案；isStar：★題；retestMonths：「滿X個月90%通過」題；
+     *      isPractical：（實作）題，附圖形實地測試
+     *************************************************************************/
+    const SCREENING_STAGES = [
+      {
+        "id": "4m",
+        "shortTitle": "4個月",
+        "fullTitle": "第1階段：4個月 兒童發展檢核表",
+        "ageRangeText": "3個月16天～5個月15天",
+        "minKey": 316,
+        "maxKey": 515,
+        "note": "註記（滿5個月90%通過）題項若4個月未通過，需滿5個月時再測。",
+        "questions": [
+          {
+            "id": "4m_1",
+            "text": "（仰）仰躺時雙手手掌均能自然地張開，不再一直緊握",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "4m_2",
+            "text": "（仰）仰躺時雙手會在胸前互相靠近（不一定要碰到）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "4m_3",
+            "text": "（仰）頭不尋常地一直歪一邊，無法回正或自由轉動",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "4m_4",
+            "text": "（仰）仰躺靜止不動時，身體的姿勢經常歪向固定一側，無法維持在中線上",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "4m_5",
+            "text": "（仰）換尿布時感覺雙腿有明顯不尋常的阻力，不容易打開、彎曲",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "4m_6",
+            "text": "（仰）使用左右手或左右腳的次數和力量明顯地不平均",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "4m_7",
+            "text": "（仰）仰臥拉起時頭無法跟著身體抬起來，一直向後仰（滿5個月90%通過）",
+            "shadedAnswer": "yes",
+            "isStar": false,
+            "retestMonths": 5
+          },
+          {
+            "id": "4m_8",
+            "text": "（仰）即使跟他玩，也很少發出聲音",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "4m_9",
+            "text": "（仰）眼睛可以從左到右、從上到下來回追視沒有聲音的移動物體（可使用玩具發出聲音或碰觸臉吸引兒童注視，再移到眼前20公分左右不出聲地移動，觀察兒童反應）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "4m_10",
+            "text": "（趴）趴著時能以雙肘支撐，將頭抬起和地面垂直，且能維持數秒鐘後頭慢慢放下（如果頭掙扎抬起、重重掉下則不通過）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "4m_11",
+            "text": "（直）抱在肩上直立時，頭部和上半身能撐直至少10秒鐘，不會搖來晃去",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "4m_12",
+            "text": "面對面時能持續注視人臉，表現出對人的興趣",
+            "shadedAnswer": "no",
+            "isStar": true
+          }
+        ]
+      },
+      {
+        "id": "6m",
+        "shortTitle": "6個月",
+        "fullTitle": "第2階段：6個月 兒童發展檢核表",
+        "ageRangeText": "5個月16天～8個月15天",
+        "minKey": 516,
+        "maxKey": 815,
+        "note": "註記（滿7個月90%通過）題項若6個月未通過，需滿7個月時再測。",
+        "questions": [
+          {
+            "id": "6m_1",
+            "text": "（仰）換尿布時感覺雙腿有明顯不尋常的阻力，不容易打開、彎曲",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "6m_2",
+            "text": "（仰）頭不尋常地一直歪一邊，無法回正或自由轉動",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "6m_3",
+            "text": "（趴）趴著時能用手掌撐著，將上半身抬起離開地面，頭部可以上下左右自由活動（如果頭掙扎抬起、重重掉下、一直向後仰、無法自由轉動則不通過）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "6m_4",
+            "text": "（坐）能用雙手撐著地面自己坐5秒，且頭部穩定不下垂，眼睛看正前方（滿7個月90%通過）",
+            "shadedAnswer": "no",
+            "isStar": false,
+            "retestMonths": 7
+          },
+          {
+            "id": "6m_5",
+            "text": "（站）大人稍微用手在腋下扶著就能站得很挺（臀部不後翹），腳還可以偶爾自由地揮動，如蹬腳、原地踏步、抬一腳等（滿7個月90%通過）",
+            "shadedAnswer": "no",
+            "isStar": false,
+            "retestMonths": 7
+          },
+          {
+            "id": "6m_6",
+            "text": "能單手伸出碰到眼前15公分的玩具（左右手均能做到才算通過）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "6m_7",
+            "text": "能抓緊放在手裡的玩具並稍微搖動（必須如圖示：大拇指能開離手掌面，與其他手指一起參與抓握的動作，且左右手均能做到）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "6m_8",
+            "text": "兩隻手可以同時各自握緊一樣東西至少3秒鐘（如玩具、積木、食物等）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "6m_9",
+            "text": "會把玩具或東西，由一手平順地換到另一手（用扯的不算通過）（滿7個月90%通過）",
+            "shadedAnswer": "no",
+            "isStar": false,
+            "retestMonths": 7
+          },
+          {
+            "id": "6m_10",
+            "text": "會轉頭尋找左後方和右後方約20公分處的手搖鈴聲（必須左右邊均能做到）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "6m_11",
+            "text": "即使跟他玩，也很少發出聲音",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "6m_12",
+            "text": "和照顧大人相處時可以維持目光對視，大人說話、笑、玩具就可以把他逗笑",
+            "shadedAnswer": "no",
+            "isStar": false
+          }
+        ]
+      },
+      {
+        "id": "9m",
+        "shortTitle": "9個月",
+        "fullTitle": "第3階段：9個月 兒童發展檢核表",
+        "ageRangeText": "8個月16天～11個月15天",
+        "minKey": 816,
+        "maxKey": 1115,
+        "note": "",
+        "questions": [
+          {
+            "id": "9m_1",
+            "text": "（趴）翻身（趴著變成仰躺和仰躺變成趴著均能做到才通過）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "9m_2",
+            "text": "（坐）能自己坐穩數分鐘，不會搖晃或跌倒（仍須雙手撐地面，背部呈圓弓形無法挺直，或容易跌倒均不算通過）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "9m_3",
+            "text": "（站）能手扶東西站立至少5秒鐘（扶桌面、平台、大人均可）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "9m_4",
+            "text": "兩隻手可以同時各自握緊一樣東西（如玩具、積木、食物等）5秒鐘以上",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "9m_5",
+            "text": "會重複地做搖的動作讓玩具發出聲音",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "9m_6",
+            "text": "會把玩具或東西，由一手平順地換到另一手（用扯的不算通過）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "9m_7",
+            "text": "會轉頭向下尋找掉落不見的玩具",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "9m_8",
+            "text": "可以和人維持目光對視，大人說話、笑、玩躲貓貓，拿出玩具就可以把他逗笑",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "9m_9",
+            "text": "可以分辨熟人和陌生人；如喜歡讓熟人抱，看到陌生人會害羞或害怕",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "9m_10",
+            "text": "即使跟他玩，也很少發出聲音",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "9m_11",
+            "text": "完全聽不懂話，例如叫喚名字（或小名）不會回頭、說「不可以」沒有反應等",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "9m_12",
+            "text": "通常無法安靜讓大人抱著坐在大腿上，一直動來動去抱不住，手四處抓東西停不下來",
+            "shadedAnswer": "yes",
+            "isStar": false
+          }
+        ]
+      },
+      {
+        "id": "12m",
+        "shortTitle": "1歲",
+        "fullTitle": "第4階段：1歲 兒童發展檢核表",
+        "ageRangeText": "11個月16天～1歲2個月15天",
+        "minKey": 1116,
+        "maxKey": 1415,
+        "note": "",
+        "questions": [
+          {
+            "id": "12m_1",
+            "text": "（仰）能由躺的姿勢（俯臥或仰躺均可）自己坐起來",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "12m_2",
+            "text": "（站）能自己拉著東西站起來，然後扶著家具側走兩三步",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "12m_3",
+            "text": "只會把玩具放入嘴巴或丟到地上，沒有其他玩法如搖、捏、敲、拉等",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "12m_4",
+            "text": "完全不會自己發聲；或只有嗯嗯啊啊的喉音；或能發出的組合音種類（如ㄅㄚ、ㄉㄧ、ㄍㄨ等）少於三種",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "12m_5",
+            "text": "能聽懂簡單的日常生活指令（如過來、給我、再見等。是真的聽得懂語言，而不是根據大人的手勢、表情作反應）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "12m_6",
+            "text": "會在大人提示下（語言加上手勢）模仿做一些手勢如拍拍手、再見、拜拜等",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "12m_7",
+            "text": "與大人有遊戲的默契（如大人唸閩南語雞仔呷水、釘子丁哥、炒蘿蔔切等兒歌時能做出學習過的、固定的、簡單的配合手勢－例如去拍大人的手或伸出手指頭等。若之前無此經驗也可立即學習簡單互動遊戲如「give me five」）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "12m_8",
+            "text": "可以和人維持目光對視，大人說話、笑、玩躲貓貓，拿出玩具就可以把他逗笑",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "12m_9",
+            "text": "通常自顧自玩，大人反覆叫喚名字（或小名）多次仍然不理會，沒有任何抬頭、轉頭看、或回到大人身邊的反應",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "12m_10",
+            "text": "通常無法安靜讓大人抱著坐在大腿上，一直動來動去抱不住，手四處抓東西停不下來",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "12m_11",
+            "text": "持續出現不尋常的重複動作，如注視手、玩手、原地轉圈等行為",
+            "shadedAnswer": "yes",
+            "isStar": true
+          }
+        ]
+      },
+      {
+        "id": "15m",
+        "shortTitle": "1歲3個月",
+        "fullTitle": "第5階段：1歲3個月 兒童發展檢核表",
+        "ageRangeText": "1歲2個月16天～1歲5個月15天",
+        "minKey": 1416,
+        "maxKey": 1715,
+        "note": "",
+        "questions": [
+          {
+            "id": "15m_1",
+            "text": "能不須扶東西自己站起來",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "15m_2",
+            "text": "可以放手自己走",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "15m_3",
+            "text": "可以拿筆隨意塗塗畫畫（大人可先示範讓小孩模仿）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "15m_4",
+            "text": "可以用一手拿小零食－如葡萄乾、小饅頭等，放入小容器－如小罐子裡面（大人可協助固定容器）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "15m_5",
+            "text": "會想辦法把丟進容器裡的小東西取出來",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "15m_6",
+            "text": "能表達自己的意思（用說、比手勢或眼神示意的方式－如點頭搖頭表示要不要，伸出手心向上表示「要」、用手指出需要的東西、要去的方向等）。只會拉大人的手或衣服，且從來不用「指」的手勢者不通過",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "15m_7",
+            "text": "能聽懂生活中常用的口頭指令（如：喝奶奶、拍拍手、睡覺了、媽媽抱抱等，必須在沒有手勢或表情的提示時也聽懂）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "15m_8",
+            "text": "會在適當的情況下自己做出拍拍手、再見等手勢",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "15m_9",
+            "text": "和照顧大人相處時可以維持目光對視，大人說話、笑、拿出玩具就可以把他逗笑",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "15m_10",
+            "text": "完全不會自己發聲；或只有嗯嗯啊啊的喉音；或能發出的組合音種類（如ㄅㄚ、ㄉㄧ、ㄍㄨ等）少於三種",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "15m_11",
+            "text": "通常自顧自玩，大人反覆叫喚名字（或小名）多次仍然不理會，沒有任何抬頭、轉頭看、或回到大人身邊的反應",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "15m_12",
+            "text": "持續出現不尋常的重複動作，如注視手、玩手、原地轉圈等行為",
+            "shadedAnswer": "yes",
+            "isStar": true
+          }
+        ]
+      },
+      {
+        "id": "18m",
+        "shortTitle": "1歲半",
+        "fullTitle": "第6階段：1歲半 兒童發展檢核表",
+        "ageRangeText": "1歲5個月16天～1歲11個月15天",
+        "minKey": 1716,
+        "maxKey": 2315,
+        "note": "",
+        "questions": [
+          {
+            "id": "18m_1",
+            "text": "能不須扶東西自己由坐或躺的姿勢站起來",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "18m_2",
+            "text": "走得很穩（步態怪異如踮腳尖、左右不對稱、停不下來、無法轉彎、雙腳張開距離超過肩膀寬度、雙臂彎曲在身體兩側而非自然下垂或常常跌倒均不算通過）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "18m_3",
+            "text": "在少許支撐下能蹲下或彎腰撿起地上的東西，然後恢復站的姿勢",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "18m_4",
+            "text": "可以拿筆隨意塗塗畫畫（大人可先示範讓小孩模仿）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "18m_5",
+            "text": "可以用一手拿小零食－如葡萄乾、小饅頭等，放入小容器－如小罐子裡面",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "18m_6",
+            "text": "能表達自己的意思（用說、比手勢或眼神示意的方式－如點頭搖頭表示要不要，伸出手心向上表示「要」、用手指出需要的東西、要去的方向等。只會拉大人手或衣服，且從來不用「指」的手勢者不通過）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "18m_7",
+            "text": "能聽懂並且遵從日常生活中半數的口頭指令（如：給我XX、過來、拿給爸爸、把XX丟掉、坐下、媽媽抱抱等，必須在沒有手勢或表情的提示時也聽懂）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "18m_8",
+            "text": "自己記得常用東西藏放的地點（如玩具放哪裡、鞋子擺哪裡），可以隨時把需要的東西找出來",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "18m_9",
+            "text": "自己會去找照顧大人陪他一起玩，大人說話、笑、玩玩具就可以把他逗樂",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "18m_10",
+            "text": "高興時會和別人分享喜悅；例如轉頭面對大人微笑，或把喜歡或得意的東西展示給大人看",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "18m_11",
+            "text": "完全不會自己發聲；或只有嗯嗯啊啊的喉音；或能發出的組合音種類（如ㄅㄚ、ㄉㄧ、ㄍㄨ等）少於三種",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "18m_12",
+            "text": "持續出現不尋常的重複動作，如注視手、玩手、原地轉圈等行為",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "18m_13",
+            "text": "通常自顧自玩，大人反覆叫喚名字（或小名）多次仍然不理會，沒有任何抬頭、轉頭看、或回到大人身邊的反應",
+            "shadedAnswer": "yes",
+            "isStar": true
+          }
+        ]
+      },
+      {
+        "id": "24m",
+        "shortTitle": "2歲",
+        "fullTitle": "第7階段：2歲 兒童發展檢核表",
+        "ageRangeText": "1歲11個月16天～2歲5個月15天",
+        "minKey": 2316,
+        "maxKey": 2915,
+        "note": "註記（實作）的題項表示附有圖形，請實地測試，再紀錄兒童反應。",
+        "questions": [
+          {
+            "id": "24m_1",
+            "text": "在少許支撐下能蹲下或彎腰撿起地上的東西，然後恢復站的姿勢",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "24m_2",
+            "text": "能夠雙手拿大東西－如搬小塑膠椅或抱大玩具向前走一小段距離（約十步左右）不會跌倒",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "24m_3",
+            "text": "至少有10個穩定使用的語詞（娃娃語如「ㄇㄢㄇㄢ」為吃、汪汪為狗亦可）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "24m_4",
+            "text": "（實作）能正確指認至少一個圖形（圖1：大人依序問「哪一個是筆？鞋子？鑰匙？魚？飛機？杯子？」全部問完再從頭問一輪，必須兩次均指對的圖形才算對，以避免兒童因亂指而猜對）正確率：__/6",
+            "shadedAnswer": "no",
+            "isStar": true,
+            "isPractical": true
+          },
+          {
+            "id": "24m_5",
+            "text": "能正確指出至少四個身體部位（大人依序問「頭、手、腳、眼、耳、鼻、嘴在哪裡？」）正確率：__/7",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "24m_6",
+            "text": "模仿做家事或使用大多數的家用器具（如掃地、用衛生紙擦東西、玩開關、玩鍋碗筷匙梳等）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "24m_7",
+            "text": "有主動探索學習的動機，例如：會自己去把玩具找出來玩、或自己拿故事書出來翻看",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "24m_8",
+            "text": "高興時會和別人分享喜悅：例如轉頭面對大人微笑，或把喜歡或得意的東西展示給大人看",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "24m_9",
+            "text": "無法模仿說單詞，因為（1）根本沒有仿說動機，或（2）發音困難以致難以聽懂",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "24m_10",
+            "text": "通常自顧自玩，大人反覆叫喚名字（或小名）多次仍然不理會，沒有任何抬頭、轉頭看、或回到大人身邊的反應",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "24m_11",
+            "text": "檢核過程中非常不合作，出現下列任一行為如（1）不聽說明、不看示範（2）眼睛不跟隨大人手指方向（3）不肯指給大人看（4）把大人的東西搶過去自己玩（5）跑來跑去抓不住（6）似乎聽不懂指令",
+            "shadedAnswer": "yes",
+            "isStar": false
+          }
+        ],
+        "figure": "objects"
+      },
+      {
+        "id": "30m",
+        "shortTitle": "2歲半",
+        "fullTitle": "第8階段：2歲半 兒童發展檢核表",
+        "ageRangeText": "2歲5個月16天～2歲11個月15天",
+        "minKey": 2916,
+        "maxKey": 3515,
+        "note": "註記（實作）的題項表示附有圖形，請實地測試，再紀錄兒童反應。",
+        "questions": [
+          {
+            "id": "30m_1",
+            "text": "能不須扶東西輕易地蹲下或彎腰撿起地上的東西，然後恢復站的姿勢",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "30m_2",
+            "text": "能扶欄杆或牆壁走上樓梯",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "30m_3",
+            "text": "能雙腳離地跳躍（雙腳必須能同時離地然後同時著地，若明顯的力量不對稱而造成兩腳高低不一，則不算通過）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "30m_4",
+            "text": "會旋開小瓶蓋（大人先旋開一點點讓瓶蓋不會太緊）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "30m_5",
+            "text": "可以一頁一頁地翻閱硬卡書或布書",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "30m_6",
+            "text": "可以說出來的語詞數量已經多到數不清，而且大多數不是單音，例如說「蘋果」而不是「果」",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "30m_7",
+            "text": "大多數時候能使用兩個語詞組成的句子表達意思（如：媽媽－抱抱、要－喝水等）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "30m_8",
+            "text": "（實作）能正確說出至少四個圖形名稱（圖1：大人依序指著筆、鞋子、鑰匙、魚、飛機、杯子的圖形，並問「這是什麼？」）正確率：__/6",
+            "shadedAnswer": "no",
+            "isStar": false,
+            "isPractical": true
+          },
+          {
+            "id": "30m_9",
+            "text": "能正確指出至少六個身體部位（大人依序問「頭、手、腳、眼、耳、鼻、嘴在哪裡？」）",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "30m_10",
+            "text": "口齒不清，說話連最親近的大人也聽不懂",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "30m_11",
+            "text": "通常自顧自玩，大人反覆叫喚名字（或小名）多次仍然不理會，沒有任何抬頭、轉頭看、或回到大人身邊的反應",
+            "shadedAnswer": "yes",
+            "isStar": true
+          },
+          {
+            "id": "30m_12",
+            "text": "檢核過程中非常不合作，出現下列任一行為如（1）不聽說明、不看示範（2）眼睛不跟隨大人手指方向（3）不肯指給大人看（4）把大人的東西搶過去自己玩（5）跑來跑去抓不住（6）似乎聽不懂指令",
+            "shadedAnswer": "yes",
+            "isStar": false
+          }
+        ],
+        "figure": "objects"
+      },
+      {
+        "id": "36m",
+        "shortTitle": "3歲",
+        "fullTitle": "第9階段：3歲 兒童發展檢核表",
+        "ageRangeText": "2歲11個月16天～3歲5個月15天",
+        "minKey": 3516,
+        "maxKey": 4115,
+        "note": "註記（實作）的題項表示附有圖形，請實地測試，再紀錄兒童反應。",
+        "questions": [
+          {
+            "id": "36m_1",
+            "text": "能不須扶東西輕易地蹲下玩玩具然後恢復站的姿勢",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "36m_2",
+            "text": "稍微扶欄杆或牆壁就能走上樓梯",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "36m_3",
+            "text": "能跑（姿勢怪異或常跌倒均不算通過）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "36m_4",
+            "text": "能雙腳離地連續跳躍（雙腳必須能同時離地然後同時著地，若明顯的力量不對稱而造成兩腳高低不一，則不算通過）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "36m_5",
+            "text": "（實作）可以模仿畫一條平穩的垂直線（圖1：大人先作示範，在蜜蜂和花盆間畫一直線，然後讓兒童模仿畫；線條兩端連接蜜蜂和花盆，大體為不斷裂直線就算通過）",
+            "shadedAnswer": "no",
+            "isStar": false,
+            "isPractical": true
+          },
+          {
+            "id": "36m_6",
+            "text": "通常可以和人一問一答持續對話，使用2至3個單詞的短句，且回答內容切題",
+            "shadedAnswer": "no",
+            "isStar": true
+          },
+          {
+            "id": "36m_7",
+            "text": "能主動用至少一種句子問問題（例如：…是什麼？為什麼…？誰？…在哪裡？）",
+            "shadedAnswer": "no",
+            "isStar": false
+          },
+          {
+            "id": "36m_8",
+            "text": "（實作）能正確說出至少四個圖形名稱（圖2：大人依序指著筆、鞋子、鑰匙、魚、飛機、杯子的圖形，並問「這是什麼？」）",
+            "shadedAnswer": "no",
+            "isStar": true,
+            "isPractical": true
+          },
+          {
+            "id": "36m_9",
+            "text": "（實作）能聽懂至少二個圖形的描述句（圖2：大人依序問「哪一個是用來開門的？在水裡游的？用來寫字的？穿在腳上的？用來喝水的？在天空飛的？」）",
+            "shadedAnswer": "no",
+            "isStar": false,
+            "isPractical": true
+          },
+          {
+            "id": "36m_10",
+            "text": "（實作）可以配對一樣的圖形（圖2：大人分別指左側的鑰匙和右側的筆問「哪一個圖和這個一樣？」兩項均指對才通過）",
+            "shadedAnswer": "no",
+            "isStar": false,
+            "isPractical": true
+          },
+          {
+            "id": "36m_11",
+            "text": "口齒不清，說話連最親近的大人也聽不懂",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "36m_12",
+            "text": "通常無法正確使用代名詞「你」、「我」，例如：（1）「你」、「我」顛倒，或（2）都用名字（或小名）代表自己而不說「我」",
+            "shadedAnswer": "yes",
+            "isStar": false
+          },
+          {
+            "id": "36m_13",
+            "text": "檢核過程中非常不合作，出現下列任一行為如（1）不聽說明、不看示範（2）眼睛不跟隨大人手指方向（3）不肯指給大人看（4）把大人的東西搶過去自己玩（5）跑來跑去抓不住（6）似乎聽不懂指令",
+            "shadedAnswer": "yes",
+            "isStar": false
+          }
+        ],
+        "figure": "objects36"
+      }
+    ];
+
+    /*************************************************************************
+     * 4. 自行初篩動作圖解示範資料庫（含自繪清晰教學 SVG 與步驟說明）
+     *************************************************************************/
+    const SELF_SCREENING_ILLUSTRATIONS = [
+      {
+        id: 'ill_prone_push',
+        ageTag: '滿4～6個月',
+        title: '俯臥手掌撐起抬頭',
+        shortHint: '4個月雙肘撐、6個月手掌撐，頭可自由轉動',
+        passDesc: '讓寶寶趴在硬挺軟墊上，在前方用玩具吸引注意。4個月：能以雙肘支撐，將頭抬起和地面垂直並維持數秒後慢慢放下；6個月：能用手掌撐著將上半身抬離地面，頭部可以上下左右自由活動。',
+        warnDesc: '若寶寶抬頭非常吃力、頭頸重重掉下、身體向後反張僵硬，或完全無法將胸口撐離墊面，建議帶往合約診所進一步評估。',
+        svg: `
+          <svg viewBox="0 0 220 130" class="w-full h-28" aria-label="俯臥手掌撐起抬頭示意圖">
+            <rect width="220" height="130" rx="16" fill="#FFFBF5"/>
+            <line x1="16" y1="104" x2="204" y2="104" stroke="#E88D67" stroke-width="4" stroke-linecap="round"/>
+            <!-- 寶寶身體與手掌撐起 -->
+            <path d="M42 98 Q85 95 122 76" stroke="#6B9E78" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <path d="M122 76 L126 101" stroke="#F3C6B1" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="136" cy="54" r="18" fill="#FAD7C3" stroke="#3D322C" stroke-width="2.5"/>
+            <circle cx="143" cy="51" r="2.2" fill="#3D322C"/>
+            <path d="M139 59 Q144 63 148 59" stroke="#3D322C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- 視線箭頭與前方玩具 -->
+            <path d="M156 52 L176 48" stroke="#E88D67" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="188" cy="48" r="10" fill="#E88D67"/>
+            <text x="110" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#6E5D54">手掌撐起上半身 • 頭頸穩定轉動</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ill_thumb_grasp',
+        ageTag: '滿6個月',
+        title: '雙手抓握與大拇指參與',
+        shortHint: '大拇指開離手掌面，雙手各握3秒',
+        passDesc: '將棒狀手搖鈴或積木放入寶寶左右手中，觀察大拇指是否能張開離開手掌面、與其他四指共同抓緊玩具並搖動；且兩手能同時各自握緊一樣東西至少3秒。',
+        warnDesc: '若寶寶大拇指總是內扣在掌心裡、手掌緊握打不開，或只能單手握物、另一手完全無法抓握，即符合「落在網底」警訊。',
+        svg: `
+          <svg viewBox="0 0 220 130" class="w-full h-28" aria-label="雙手抓握與大拇指參與示意圖">
+            <rect width="220" height="130" rx="16" fill="#FFFBF5"/>
+            <!-- 左手握積木 -->
+            <rect x="44" y="42" width="32" height="32" rx="7" fill="#E88D67"/>
+            <path d="M38 66 Q44 46 60 50" stroke="#FAD7C3" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M46 72 L72 72" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- 右手握積木 -->
+            <rect x="144" y="42" width="32" height="32" rx="7" fill="#6B9E78"/>
+            <path d="M182 66 Q176 46 160 50" stroke="#FAD7C3" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M148 72 L174 72" stroke="#3D322C" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="110" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#4D7D59">大拇指張開對握 • 雙手各持3秒</text>
+            <text x="110" y="114" text-anchor="middle" font-size="10" fill="#6E5D54">（左右手皆需能做到）</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ill_hand_transfer',
+        ageTag: '滿6～7個月',
+        title: '玩具平順換手協調',
+        shortHint: '由一手平順交給另一手（非硬扯）',
+        passDesc: '寶寶一手拿著玩具時，觀察他是否會將雙手帶到胸前中線，自然地用另一隻手接過玩具並放開原本的手（滿7個月90%通過）。',
+        warnDesc: '若總是只慣用單側手，或另一隻手必須靠身體摩擦／硬扯才能把玩具弄過來，請持續練習並於健兒門診諮詢。',
+        svg: `
+          <svg viewBox="0 0 220 130" class="w-full h-28" aria-label="玩具平順換手協調示意圖">
+            <rect width="220" height="130" rx="16" fill="#FFFBF5"/>
+            <circle cx="66" cy="60" r="16" fill="#FAD7C3" stroke="#3D322C" stroke-width="2"/>
+            <circle cx="154" cy="60" r="16" fill="#FAD7C3" stroke="#3D322C" stroke-width="2"/>
+            <rect x="96" y="46" width="28" height="28" rx="6" fill="#E88D67"/>
+            <path d="M84 42 Q110 26 136 42" stroke="#6B9E78" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <polygon points="136,42 128,37 130,45" fill="#6B9E78"/>
+            <text x="110" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#3D322C">雙手在中線平順傳遞玩具</text>
+            <text x="110" y="118" text-anchor="middle" font-size="10" fill="#6E5D54">（雙側協調與跨中線能力）</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ill_rattle_sound',
+        ageTag: '滿6個月 ★警訊',
+        title: '左右後方20cm手搖鈴尋聲',
+        shortHint: '左、右後方各20公分輕搖，均會轉頭',
+        passDesc: '請另一位家人先在前方吸引寶寶視線，測試者從寶寶視線看不到的「左後方」與「右後方」約20公分處輕搖手搖鈴，寶寶左右兩邊都會轉頭尋找聲音來源。',
+        warnDesc: '此題為 ★ 重要警訊題！若其中一邊或兩邊完全沒有轉頭尋找聲源，請務必儘快安排聽力與發展評估。',
+        svg: `
+          <svg viewBox="0 0 220 130" class="w-full h-28" aria-label="左右後方20公分手搖鈴尋聲示意圖">
+            <rect width="220" height="130" rx="16" fill="#FFFBF5"/>
+            <!-- 寶寶頭頂俯視圖 -->
+            <circle cx="110" cy="64" r="22" fill="#FAD7C3" stroke="#3D322C" stroke-width="2.5"/>
+            <path d="M104 42 L110 35 L116 42" fill="#3D322C"/>
+            <!-- 左後方20cm搖鈴 -->
+            <circle cx="42" cy="82" r="10" fill="#D95B5B"/>
+            <path d="M58 76 Q70 72 80 70" stroke="#D95B5B" stroke-width="2.2" stroke-dasharray="3 3" fill="none"/>
+            <text x="42" y="104" text-anchor="middle" font-size="10" font-weight="bold" fill="#B84343">左後方20cm</text>
+            <!-- 右後方20cm搖鈴 -->
+            <circle cx="178" cy="82" r="10" fill="#D95B5B"/>
+            <path d="M162 76 Q150 72 140 70" stroke="#D95B5B" stroke-width="2.2" stroke-dasharray="3 3" fill="none"/>
+            <text x="178" y="104" text-anchor="middle" font-size="10" font-weight="bold" fill="#B84343">右後方20cm</text>
+            <text x="110" y="122" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3D322C">左右兩側均需轉頭尋聲</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ill_sit_stand',
+        ageTag: '滿6～9個月',
+        title: '雙手撐坐與腋下扶站',
+        shortHint: '雙手撐地坐穩5秒、扶腋下站挺',
+        passDesc: '坐姿時雙手撐地面能自己坐穩5秒且頭不垂下；大人雙手輕扶寶寶腋下時，寶寶雙腿能支撐體重站挺（臀部不後翹），腳偶爾會自由蹬動或踏步。',
+        warnDesc: '若扶站時雙腳完全軟趴趴不承重，或雙腿僵直交叉呈剪刀腳、墊腳尖無法放鬆，建議由醫師或物理治療師評估。',
+        svg: `
+          <svg viewBox="0 0 220 130" class="w-full h-28" aria-label="雙手撐坐與腋下扶站示意圖">
+            <rect width="220" height="130" rx="16" fill="#FFFBF5"/>
+            <line x1="20" y1="104" x2="200" y2="104" stroke="#C3DEC9" stroke-width="4" stroke-linecap="round"/>
+            <!-- 撐坐寶寶 -->
+            <circle cx="68" cy="46" r="14" fill="#FAD7C3" stroke="#3D322C" stroke-width="2"/>
+            <path d="M68 60 L64 96 L94 96" stroke="#6B9E78" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M68 68 L82 98" stroke="#FAD7C3" stroke-width="7" stroke-linecap="round"/>
+            <!-- 扶站寶寶 -->
+            <circle cx="152" cy="36" r="14" fill="#FAD7C3" stroke="#3D322C" stroke-width="2"/>
+            <path d="M152 50 L152 76" stroke="#E88D67" stroke-width="14" stroke-linecap="round"/>
+            <path d="M147 76 L145 100 M157 76 L159 100" stroke="#FAD7C3" stroke-width="7" stroke-linecap="round"/>
+            <text x="110" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#3D322C">撐坐5秒穩定 • 扶腋下雙腿支撐站挺</text>
+          </svg>
+        `
+      }
+    ];
+
+    /*************************************************************************
+     * 5. 高雄市早期療育通報轉介／個案管理窗口 & 兒童發展聯合評估中心
+     *    資料來源（2026-11-26 查核）：
+     *    - 高雄市早期療育資源手冊（社會局兒童福利服務中心）
+     *    - 高雄市兒童發展篩檢資源名冊（衛生局，資料日 114/12/31）
+     *    - 高雄市兒童發展聯合評估中心一覽（社會局兒福中心）
+     *************************************************************************/
+    const KH_REFERRAL_CENTERS = [
+      { name: '社會局兒童福利服務中心（早療業務）', phone: '07-385-0535', dial: '073850535', note: '高雄市早期療育通報轉介與補助諮詢窗口（三民區九如一路775號）' },
+      { name: '高雄市三民兒童早期療育發展中心', phone: '07-398-5011', dial: '073985011', note: '三民區九如一路775號｜早療個案管理與諮詢' },
+      { name: '高雄市鳳山區兒童早期療育發展中心', phone: '07-763-0369', dial: '077630369', note: '鳳山區新富路630號（忠孝國小內）' },
+      { name: '高雄市岡山身心障礙福利服務中心', phone: '07-622-6730', dial: '076226730', note: '岡山區公園東路131號｜北高雄早療服務' },
+      { name: '高雄市旗山區兒童早期療育發展中心', phone: '07-661-8106', dial: '076618106', note: '旗山區文中路7號｜旗美及原鄉早療服務' },
+      { name: '高雄市政府衛生局', phone: '07-713-4000', dial: '077134000', note: '兒童發展篩檢相關諮詢（總機）｜亦可撥市民專線 1999' }
+    ];
+
+    const KH_EVAL_HOSPITALS = [
+      { name: '高雄醫學大學附設中和紀念醫院', phone: '07-315-4663（專線）', dial: '073154663', address: '高雄市三民區自由一路100號' },
+      { name: '高雄長庚紀念醫院', phone: '07-731-7123 轉 8167', dial: '077317123', address: '高雄市鳥松區大埤路123號' },
+      { name: '高雄榮民總醫院', phone: '07-342-2121 轉 75017', dial: '073422121', address: '高雄市左營區大中一路386號' },
+      { name: '義大醫院', phone: '07-615-0011 轉 5751', dial: '076150011', address: '高雄市燕巢區角宿里義大路1號' },
+      { name: '高雄市立聯合醫院', phone: '07-555-2565', dial: '075552565', address: '高雄市鼓山區中華一路976號' },
+      { name: '高雄市立大同醫院', phone: '07-291-1101', dial: '072911101', address: '高雄市前金區中華三路68號' },
+      { name: '天主教聖功醫院', phone: '07-223-8153', dial: '072238153', address: '高雄市苓雅區建國一路352號' },
+      { name: '高雄市立小港醫院', phone: '07-803-6783 轉 3250', dial: '078036783', address: '高雄市小港區山明路482號' },
+      { name: '高雄市立旗津醫院', phone: '07-571-1188', dial: '075711188', address: '高雄市旗津區旗港路33號' },
+      { name: '高醫岡山醫院', phone: '07-626-1000', dial: '076261000', address: '高雄市岡山區捷安路8號' },
+      { name: '國軍左營總醫院岡山分院', phone: '07-625-0919', dial: '076250919', address: '高雄市岡山區大義二路1號' },
+      { name: '衛生福利部旗山醫院', phone: '07-661-3811', dial: '076613811', address: '高雄市旗山區大德里中學路60號' }
+    ];
+
+    /*************************************************************************
+     * 6. 高雄市親子館 / 定點臨托 / 公共托嬰 / 衛生所發展篩檢 / 聯評醫院
+     *    資料來源（2026-11-26 查核）：
+     *    - 親子館：社會局兒童福利服務中心「親子館服務」頁
+     *    - 公共托嬰：雄愛生囡仔 FUN心育兒資源網「公共托育機構」頁（節錄）
+     *    - 定點臨托：雄愛生囡仔 FUN心育兒資源網、社會局托育福利頁
+     *    - 衛生所：衛生局「兒童發展篩檢資源名冊」（114/12/31）
+     *************************************************************************/
+    const RES_CATEGORY_META = {
+      center:   { label: '🧸 親子館', tags: '親子館 育兒資源中心 育兒資源 遊戲室 親子 共玩 繪本' },
+      respite:  { label: '⏱️ 定點臨托', tags: '臨托 臨時托育 定點臨托 計時托育 定點計時托育 喘息 保母' },
+      public:   { label: '🏫 公共托嬰中心/公托', tags: '公托 公共托育 公共托嬰 托嬰中心 托育家園 日托' },
+      clinic:   { label: '🩺 衛生所兒童發展篩檢', tags: '發展篩檢 兒童發展篩檢 篩檢 初篩 衛生所 預防接種 打疫苗 健兒' },
+      hospital: { label: '🏥 兒童發展聯合評估醫院', tags: '聯評 聯合評估 兒童發展聯合評估 評估中心 醫院 早療 早期療育 發展遲緩' }
+    };
+
+    const CENTER_HOURS = '開館時間依各館公告（週一及國定假日多休館），建議先來電確認';
+    const CLINIC_HOURS = '週一至週五上班時間，請先來電預約篩檢時段';
+    const HOSPITAL_HOURS = '門診預約制，請先來電洽詢聯評掛號';
+    const PUBLIC_HOURS = '週一至週五日間托育，收托資格與候補請洽各中心';
+    const RESPITE_HOURS = '需事先預約（線上或電話），依各據點公告時段';
+
+    const RAW_RESOURCES = [
+      // ---- 親子館（社會局兒童福利服務中心「親子館服務」頁，2026-11-27 查核）----
+      ['center', '三民區', '三民兒福親子館', '高雄市三民區九如一路775號', '整備中，暫不提供服務', '依社會局兒福中心公告：整備中，暫不提供服務。重新開館前請改至鄰近親子館（如三民陽明親子館）。'],
+      ['center', '三民區', '三民陽明親子館', '高雄市三民區陽明路300號2樓', '07-380-1856', '提供未滿7歲幼兒分齡遊戲空間、親子活動與育兒諮詢。'],
+      ['center', '鳳山區', '鳳山婦幼中心（公辦公營）', '高雄市鳳山區光復路二段120號', '07-746-6900', '社會局婦幼青少年活動中心，設有親子空間；同址提供定點計時托育。'],
+      ['center', '前鎮區', '前鎮竹西親子館', '高雄市前鎮區廣東三街73號2樓', '07-716-1625', '社區型親子館，提供親子共玩與親職活動。'],
+      ['center', '前鎮區', '前鎮草衙親子館', '高雄市前鎮區同安路120號', '07-812-7225', '社區型親子館，提供親子共玩與親職活動。'],
+      ['center', '前鎮區', '前鎮愛群親子館', '高雄市前鎮區二聖二路194號1樓', '07-331-1470', '社區型親子館；同址設有臨托據點。'],
+      ['center', '仁武區', '仁武親子館', '高雄市仁武區中正路94號3樓', '07-372-1884 轉 19', '分機19為預約專線。'],
+      ['center', '大寮區', '大寮親子館', '高雄市大寮區鳳林三路315之22號2樓', '07-782-8330', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '小港區', '小港親子館', '高雄市小港區康莊路80號2樓', '07-805-5828', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '岡山區', '岡山親子館', '高雄市岡山區河堤路2段122號1樓', '07-629-8550', '北高雄親子館，提供親子活動與育兒諮詢。'],
+      ['center', '林園區', '林園親子館', '高雄市林園區林園北路191號2樓', '07-642-1638', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '前金區', '前金親子館', '高雄市前金區中正四路261號2樓', '07-215-3998 轉 83', '預約專線分機 83、20。'],
+      ['center', '路竹區', '路竹親子館', '高雄市路竹區中正路51號2樓', '07-607-1101 轉 111', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '旗山區', '旗山親子館', '高雄市旗山區中正路199號1樓', '07-662-5016 轉 21', '服務旗美地區親子家庭。'],
+      ['center', '彌陀區', '彌陀親子館', '高雄市彌陀區中華路1巷5弄2號', '07-610-6837', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '楠梓區', '楠梓親子館', '高雄市楠梓區後昌路960巷19號3樓', '07-364-0791 轉 101', '預約專線分機 101、105。'],
+      ['center', '左營區', '左營富民親子館', '高雄市左營區富民路435號2樓', '07-556-6105', '同址提供定點計時托育服務。'],
+      ['center', '大樹區', '大樹親子館', '高雄市大樹區久堂路128號1樓', '07-652-5569', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '美濃區', '美濃親子館', '高雄市美濃區中正路二段351號1樓', '07-681-9456', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '旗津區', '旗津親子館', '高雄市旗津區旗津三路900巷33號1樓', '07-571-1191', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '桃源區', '桃源親子館', '高雄市桃源區南進巷108-10號3樓', '07-686-1280', '服務桃源原鄉親子家庭。'],
+      ['center', '那瑪夏區', '那瑪夏親子館', '高雄市那瑪夏區大光巷236號1樓', '07-670-1778', '服務那瑪夏原鄉親子家庭。'],
+      ['center', '杉林區', '杉林親子館', '高雄市杉林區大愛路47號（大愛園區活動中心102教室）', '07-677-5554', '服務杉林及鄰近地區親子家庭。'],
+      ['center', '大社區', '大社親子館', '高雄市大社區金龍路65號3樓', '07-354-1509', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '鼓山區', '鼓山親子館', '高雄市鼓山區雄峰路18號（請從鼓山三路門口進出）', '07-588-4210', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '阿蓮區', '阿蓮親子館', '高雄市阿蓮區埤尾路275號2樓', '07-633-1600', '提供幼兒遊戲空間、親子課程與育兒諮詢。'],
+      ['center', '', '育兒資源車－青瘋俠1號', '巡迴服務（無固定地址）', '07-622-5016 轉 22', '行動育兒資源車，巡迴偏遠地區提供親子遊戲與育兒資源，巡迴時間地點請來電洽詢。'],
+      ['center', '', '育兒資源車－草莓妹1號', '巡迴服務（無固定地址）', '07-610-6837', '行動育兒資源車，巡迴偏遠地區提供親子遊戲與育兒資源，巡迴時間地點請來電洽詢。'],
+
+      // ---- 定點臨托（社會局公告）----
+      ['respite', '鳳山區', '鳳山婦幼定點計時托育服務', '高雄市鳳山區光復路二段120號（婦幼青少年活動中心）', '07-719-9027', '服務6個月至未滿6歲兒童；預約及諮詢：第一區居家托育服務中心（另有 07-719-6364）。'],
+      ['respite', '左營區', '左營實踐定點計時托育服務', '高雄市左營區實踐路4號（左營社會福利服務中心）', '07-361-6836', '服務6個月至未滿6歲兒童；預約及諮詢：高雄市褓姆協會。'],
+      ['respite', '左營區', '左營富民定點計時托育服務', '高雄市左營區富民路435號2樓（左營富民親子館）', '07-588-2855', '可於「雄愛生囡仔 FUN心育兒資源網」線上預約；電話為第五區居家托育服務中心（楠梓、左營）。'],
+      ['respite', '前鎮區', '前鎮愛群臨托據點', '高雄市前鎮區二聖二路194號廣西樓2樓（請由廣西路大門進出）', '0911-022-693', '高雄市輔育人員職業工會排班托育；全市臨托據點近30處，可撥托育服務諮詢專線 07-394-3322 查詢。'],
+
+      // ---- 公共托嬰中心（雄愛生囡仔公告，節錄）----
+      ['public', '三民區', '三民兒福公共托嬰中心', '高雄市三民區九如一路775號3樓', '07-395-8366', '收托未滿2歲幼兒，收托名額 56 名。'],
+      ['public', '三民區', '三民陽明公共托嬰中心', '高雄市三民區陽明路300號2樓', '07-380-1856', '收托未滿2歲幼兒，收托名額 52 名。'],
+      ['public', '三民區', '三民莊敬公共托嬰中心', '高雄市三民區大昌一路200號', '07-392-1616', '收托未滿2歲幼兒，收托名額 60 名。'],
+      ['public', '鳳山區', '鳳山光復公共托嬰中心', '高雄市鳳山區光復路二段120號1樓', '07-740-8616', '收托未滿2歲幼兒，收托名額 60 名。'],
+      ['public', '左營區', '左營實踐公共托嬰中心', '高雄市左營區左營大路479號1樓', '07-588-6717', '收托未滿2歲幼兒，收托名額 36 名。'],
+      ['public', '苓雅區', '苓雅社區公共托育家園', '高雄市苓雅區四維三路2號1樓', '07-331-7538', '小規模社區托育，收托名額 12 名。'],
+      ['public', '前鎮區', '前鎮新生公共托嬰中心', '高雄市前鎮區新生路200號', '07-812-7450', '收托未滿2歲幼兒，收托名額 28 名。'],
+      ['public', '楠梓區', '楠梓右昌公共托嬰中心', '高雄市楠梓區德民路717號', '07-360-0656', '收托未滿2歲幼兒，收托名額 40 名。'],
+      ['public', '小港區', '小港平和公共托嬰中心', '高雄市小港區平和路1號', '07-821-7385', '收托未滿2歲幼兒，收托名額 40 名。'],
+      ['public', '大樹區', '大樹社區公共托育家園', '高雄市大樹區久堂路128號1樓', '07-652-9975', '小規模社區托育，收托名額 12 名。'],
+      ['public', '美濃區', '美濃社區公共托育家園', '高雄市美濃區忠孝路二段59號', '07-683-0255', '小規模社區托育，收托名額 12 名。'],
+
+      // ---- 衛生所（高雄市政府衛生局「各區衛生所」頁，2026-11-27 查核）----
+      ['clinic', '鼓山區', '高雄市鼓山區衛生所', '高雄市鼓山區登山街16號', '07-531-5753', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '左營區', '高雄市左營區衛生所', '高雄市左營區進學路4號', '07-581-7191', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '楠梓區', '高雄市楠梓區衛生所', '高雄市楠梓區楠梓路202號', '07-351-2110', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '三民區', '高雄市三民區衛生所', '高雄市三民區鼎山街660號', '07-382-0492', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '三民區', '高雄市三民區第二衛生所', '高雄市三民區三民街222號2樓', '07-215-4156', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '新興區', '高雄市新興區衛生所', '高雄市新興區中正三路25號4樓（與高雄市財稅大樓合署辦公）', '07-229-4121', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '苓雅區', '高雄市苓雅區衛生所', '高雄市苓雅區民權一路85號3樓（與苓雅區行政中心合署辦公）', '07-536-0559', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '前鎮區', '高雄市前鎮區衛生所', '高雄市前鎮區康定路149號', '07-841-4687', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '旗津區', '高雄市旗津區衛生所', '高雄市旗津區旗津三路2號1樓', '07-571-2820', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '小港區', '高雄市小港區衛生所', '高雄市小港區小港二街10號', '07-821-8802', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '那瑪夏區', '高雄市那瑪夏區衛生所', '高雄市那瑪夏區瑪雅里六鄰平和巷252號', '07-670-1142', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '桃源區', '高雄市桃源區衛生所', '高雄市桃源區桃源里南進巷188-1號', '07-686-1126', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '茂林區', '高雄市茂林區衛生所', '高雄市茂林區茂林里8-4號', '07-680-1046', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '甲仙區', '高雄市甲仙區衛生所', '高雄市甲仙區中山路52號', '07-675-1029', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '六龜區', '高雄市六龜區衛生所', '高雄市六龜區六龜里民治路16號', '07-689-1244', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '杉林區', '高雄市杉林區衛生所', '高雄市杉林區上平里山仙路93巷2號', '07-677-1319', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '美濃區', '高雄市美濃區衛生所', '高雄市美濃區合和里美中路246號', '07-681-2064', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '內門區', '高雄市內門區衛生所', '高雄市內門區觀亭里中埔頭20號', '07-667-1088', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '仁武區', '高雄市仁武區衛生所', '高雄市仁武區地政街23號', '07-371-1434', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '田寮區', '高雄市田寮區衛生所', '高雄市田寮區南安里崗北路32號', '07-636-1504', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '旗山區', '高雄市旗山區衛生所', '高雄市旗山區中正路197號', '07-661-2054', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '阿蓮區', '高雄市阿蓮區衛生所', '高雄市阿蓮區民生路94-1號', '07-631-7141', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '湖內區', '高雄市湖內區衛生所', '高雄市湖內區湖中路203號', '07-699-3009', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '岡山區', '高雄市岡山區衛生所', '高雄市岡山區公園路50號', '07-621-2015', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '茄萣區', '高雄市茄萣區衛生所', '高雄市茄萣區濱海路二段1號', '07-698-8850', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '路竹區', '高雄市路竹區衛生所', '高雄市路竹區國昌路86巷22號', '07-696-2449', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '鳥松區', '高雄市鳥松區衛生所', '高雄市鳥松區文前路文北巷一弄4號', '07-731-6404', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '永安區', '高雄市永安區衛生所', '高雄市永安區永安路26號', '07-691-2015', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '燕巢區', '高雄市燕巢區衛生所', '高雄市燕巢區南燕里中興路2號', '07-616-1148', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '大樹區', '高雄市大樹區衛生所', '高雄市大樹區龍目路158號', '07-651-2935', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '大寮區', '高雄市大寮區衛生所', '高雄市大寮區進學路129巷2號之1', '07-781-1965', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '林園區', '高雄市林園區衛生所', '高雄市林園區林園北路186號', '07-641-2404', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '彌陀區', '高雄市彌陀區衛生所', '高雄市彌陀區中華路一巷5弄1號', '07-617-5307', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '橋頭區', '高雄市橋頭區衛生所', '高雄市橋頭區隆豐路5號', '07-611-3516', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '大社區', '高雄市大社區衛生所', '高雄市大社區自強街7號', '07-351-1774', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '鳳山區', '高雄市鳳山區衛生所', '高雄市鳳山區經武路34巷2號', '07-743-0437', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '鳳山區', '高雄市鳳山區第二衛生所', '高雄市鳳山區林森路141號', '07-821-6939', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。'],
+      ['clinic', '梓官區', '高雄市梓官區衛生所', '高雄市梓官區梓信里公館路45號', '07-617-7331', '提供預防接種與兒童健康服務；兒童發展篩檢服務請先來電詢問。']
+    ];
+
+    const HOSPITAL_DISTRICT = {
+      '高雄醫學大學附設中和紀念醫院': '三民區', '高雄長庚紀念醫院': '鳥松區', '高雄榮民總醫院': '左營區',
+      '義大醫院': '燕巢區', '高雄市立聯合醫院': '鼓山區', '高雄市立大同醫院': '前金區', '天主教聖功醫院': '苓雅區',
+      '高雄市立小港醫院': '小港區', '高雄市立旗津醫院': '旗津區', '高醫岡山醫院': '岡山區',
+      '國軍左營總醫院岡山分院': '岡山區', '衛生福利部旗山醫院': '旗山區'
+    };
+
+    function toDial(phone) {
+      // 取第一組號碼的數字（忽略「轉」分機）
+      return String(phone).split(/轉|（|\(/)[0].replace(/[^0-9]/g, '');
+    }
+
+    const KH_PARENTING_RESOURCES = [
+      ...RAW_RESOURCES.map(([category, district, name, address, phone, info], i) => ({
+        id: `res_${i + 1}`,
+        district,
+        category,
+        categoryLabel: RES_CATEGORY_META[category].label,
+        name,
+        address,
+        phone,
+        dial: toDial(phone),
+        hours: { center: CENTER_HOURS, respite: RESPITE_HOURS, public: PUBLIC_HOURS, clinic: CLINIC_HOURS }[category],
+        info
+      })),
+      ...KH_EVAL_HOSPITALS.map((h, i) => ({
+        id: `res_h${i + 1}`,
+        district: HOSPITAL_DISTRICT[h.name] || '',
+        category: 'hospital',
+        categoryLabel: RES_CATEGORY_META.hospital.label,
+        name: `${h.name}（兒童發展聯合評估中心）`,
+        address: h.address,
+        phone: h.phone,
+        dial: h.dial,
+        hours: HOSPITAL_HOURS,
+        info: '跨專業團隊（小兒神經、復健、心理、語言／職能／物理治療等）提供兒童發展聯合評估，出具綜合報告書。'
+      }))
+    ];
+
+    // 搜尋同義詞：使用者常用口語 → 資料中的正式用語
+    const SEARCH_SYNONYMS = {
+      '初篩': ['發展篩檢', '篩檢'],
+      '聯評': ['聯合評估'],
+      '臨托': ['臨時托育', '計時托育', '臨托'],
+      '公托': ['公共托育', '公共托嬰'],
+      '托嬰': ['托嬰'],
+      '早療': ['早期療育', '早療'],
+      '打針': ['預防接種'],
+      '疫苗': ['預防接種'],
+      '育兒中心': ['育兒資源', '親子館'],
+      '台': ['臺'],
+      '臺': ['台']
+    };
+
+    /*************************************************************************
+     * 8. 日曆精準年齡計算與適用區間比對函式
+     *************************************************************************/
+    function parseLocalYMD(ymdStr) {
+      if (!ymdStr || !/^\d{4}-\d{2}-\d{2}$/.test(ymdStr)) return new Date();
+      const [y, m, d] = ymdStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatYMD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addMonthsClamped(ymdStr, monthsToAdd, daysToAdd = 0) {
+      const [y, m, d] = ymdStr.split('-').map(Number);
+      const targetYear = y + Math.floor((m - 1 + monthsToAdd) / 12);
+      const targetMonth = (m - 1 + monthsToAdd) % 12;
+      const lastDayOfTargetMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+      const clampedDay = Math.min(d, lastDayOfTargetMonth);
+      const result = new Date(targetYear, targetMonth, clampedDay);
+      if (daysToAdd) {
+        result.setDate(result.getDate() + daysToAdd);
+      }
+      return result;
+    }
+
+    function calculateBabyAge(birthDateStr) {
+      const birth = parseLocalYMD(birthDateStr);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      if (birth > today) {
+        return {
+          years: 0,
+          months: 0,
+          days: 0,
+          totalMonths: 0,
+          totalDays: 0,
+          comparisonKey: 0,
+          label: '尚未出生（預產期）'
+        };
+      }
+
+      const totalDays = Math.floor((today - birth) / (1000 * 60 * 60 * 24));
+
+      let years = today.getFullYear() - birth.getFullYear();
+      let months = today.getMonth() - birth.getMonth();
+      let days = today.getDate() - birth.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const totalMonths = years * 12 + months;
+      // 單調遞增比對鍵值：totalMonths * 100 + days（days 範圍 0..30）
+      const comparisonKey = totalMonths * 100 + days;
+
+      return {
+        years,
+        months,
+        days,
+        totalMonths,
+        totalDays,
+        comparisonKey,
+        label: `${years}歲 ${months}個月 ${days}天`
+      };
+    }
+
+    /**
+     * 判斷某階段檢核表是否為寶寶「目前適齡」
+     */
+    function isStageEligibleForAge(stage, ageInfo) {
+      return ageInfo.comparisonKey >= stage.minKey && ageInfo.comparisonKey <= stage.maxKey;
+    }
+
+    /**
+     * 取得目前最適合的檢核階段（若在某區間內則回傳該階段，否則回傳最接近的階段）
+     */
+    function getEligibleOrNearestStage(ageInfo) {
+      const exactMatch = SCREENING_STAGES.find(s => isStageEligibleForAge(s, ageInfo));
+      if (exactMatch) return { stage: exactMatch, isExact: true };
+
+      if (ageInfo.comparisonKey < SCREENING_STAGES[0].minKey) {
+        return { stage: SCREENING_STAGES[0], isExact: false };
+      }
+      return { stage: SCREENING_STAGES[SCREENING_STAGES.length - 1], isExact: false };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, variant = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const colors = {
+        success: 'bg-apricot-dark text-white border-apricot',
+        warning: 'bg-coral text-white border-coral-dark',
+        info: 'bg-sage-dark text-white border-sage'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 animate-fade-up ${colors[variant] || colors.success}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    /*************************************************************************
+     * 9. LocalStorage 持久化載入與儲存
+     *************************************************************************/
+    function loadStateFromStorage() {
+      try {
+        const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE));
+        if (savedProfile && savedProfile.birthDate) {
+          appState.profile = { ...appState.profile, ...savedProfile };
+        }
+        const savedDone = JSON.parse(localStorage.getItem(STORAGE_KEYS.TIMELINE_DONE));
+        if (savedDone && typeof savedDone === 'object') appState.timelineDone = savedDone;
+
+        const savedAnswers = JSON.parse(localStorage.getItem(STORAGE_KEYS.SCREENING_ANSWERS));
+        if (savedAnswers && typeof savedAnswers === 'object') appState.screeningAnswers = savedAnswers;
+
+        const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+        if (SUPPORTED_LANGS.includes(savedLang)) appState.lang = savedLang;
+
+        const savedSubmitted = JSON.parse(localStorage.getItem(STORAGE_KEYS.SUBMITTED));
+        if (Array.isArray(savedSubmitted)) appState.submittedCases = savedSubmitted;
+      } catch (err) {
+        // 讀取失敗時使用預設值
+      }
+    }
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(appState.profile));
+        localStorage.setItem(STORAGE_KEYS.TIMELINE_DONE, JSON.stringify(appState.timelineDone));
+        localStorage.setItem(STORAGE_KEYS.SCREENING_ANSWERS, JSON.stringify(appState.screeningAnswers));
+        localStorage.setItem(STORAGE_KEYS.LANG, appState.lang);
+        localStorage.setItem(STORAGE_KEYS.SUBMITTED, JSON.stringify(appState.submittedCases));
+      } catch (err) {
+        // 忽略無痕模式儲存限制
+      }
+    }
+
+    /*************************************************************************
+     * 多語切換：人工翻譯（疫苗、規則、轉介提醒）＋ Google 翻譯（其餘內容）
+     *************************************************************************/
+    let googleTranslateLoaded = false;
+
+    function setGoogTransCookie(code) {
+      const host = location.hostname;
+      const expire = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      ['', `domain=${host};`, `domain=.${host};`].forEach(dom => {
+        document.cookie = `googtrans=; ${expire}; path=/; ${dom}`;
+      });
+      if (code) {
+        document.cookie = `googtrans=/zh-TW/${code}; path=/`;
+        if (host && host.includes('.')) document.cookie = `googtrans=/zh-TW/${code}; path=/; domain=.${host}`;
+      }
+    }
+
+    window.googleTranslateElementInit = function () {
+      try {
+        new google.translate.TranslateElement({
+          pageLanguage: 'zh-TW',
+          includedLanguages: 'en,vi,id,th',
+          autoDisplay: false
+        }, 'google_translate_element');
+      } catch (e) { /* 翻譯元件載入失敗時保留中文 */ }
+    };
+
+    function loadGoogleTranslate() {
+      if (googleTranslateLoaded) return;
+      googleTranslateLoaded = true;
+      const s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      s.async = true;
+      s.onerror = () => showToast('無法載入翻譯服務，請確認網路連線（疫苗時程等關鍵資訊仍有人工翻譯）', 'warning');
+      document.body.appendChild(s);
+    }
+
+    function selectGoogleLanguage(code, tries = 0) {
+      const combo = document.querySelector('select.goog-te-combo');
+      if (combo) {
+        combo.value = code;
+        combo.dispatchEvent(new Event('change'));
+        return;
+      }
+      if (tries < 40) setTimeout(() => selectGoogleLanguage(code, tries + 1), 250);
+    }
+
+    function setLanguage(lang) {
+      if (!SUPPORTED_LANGS.includes(lang)) return;
+      const prev = appState.lang;
+      appState.lang = lang;
+      saveStateToStorage();
+      if (lang === 'zh') {
+        setGoogTransCookie('');
+        if (prev !== 'zh' && googleTranslateLoaded) {
+          location.reload();
+          return;
+        }
+      } else {
+        setGoogTransCookie(LANG_META[lang].google);
+        loadGoogleTranslate();
+        selectGoogleLanguage(LANG_META[lang].google);
+      }
+      applyStaticI18n();
+      rerenderLocalizedViews();
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = LANG_META[appState.lang].html;
+      const sel = document.getElementById('langSelect');
+      if (sel) sel.value = appState.lang;
+
+      const notice = document.getElementById('mtNoticeSlot');
+      if (notice) {
+        notice.innerHTML = appState.lang === 'zh' ? '' : `
+          <div class="max-w-6xl mx-auto px-4 pt-3">
+            <p class="notranslate text-[11px] sm:text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2 leading-relaxed" translate="no">ⓘ ${escapeHtml(t('mtNotice'))}</p>
+          </div>`;
+      }
+
+      const sched = document.getElementById('scheduleNoteSlot');
+      if (sched) {
+        sched.innerHTML = `
+          <div class="notranslate flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-sage-light/70 border border-sage-border rounded-2xl px-3.5 py-2.5" translate="no">
+            <p class="text-[11px] sm:text-xs text-cocoa leading-relaxed">${escapeHtml(t('scheduleVersionNote'))}</p>
+            <a href="${CDC_SCHEDULE_PDF[appState.lang]}" target="_blank" rel="noopener noreferrer" class="btn-touch shrink-0 px-3 py-2 rounded-xl bg-white border border-sage-border text-sage-dark text-xs font-extrabold text-center">${escapeHtml(t('officialSchedule'))} ↗</a>
+          </div>`;
+      }
+
+      const rule = document.getElementById('ruleTextSlot');
+      if (rule) rule.textContent = t('ruleText');
+    }
+
+    function rerenderLocalizedViews() {
+      renderTimeline();
+      renderScreeningTabs();
+      renderScreeningStage();
+    }
+
+    /*************************************************************************
+     * 10. 寶寶檔案更新與精準年齡 UI 同步
+     *************************************************************************/
+    /** 0-3歲成長尺：寶寶目前位置、9 個發展檢核點、預防接種月份 */
+    function renderGrowthRuler(ageInfo) {
+      const box = document.getElementById('growthRuler');
+      if (!box) return;
+      const MAX = 36;
+      const pos = Math.min(ageInfo.totalMonths + ageInfo.days / 30.4, MAX);
+      const pct = m => `${(m / MAX) * 100}%`;
+      const stageMonths = { '4m': 4, '6m': 6, '9m': 9, '12m': 12, '15m': 15, '18m': 18, '24m': 24, '30m': 30, '36m': 36 };
+      const vaccineMonths = [...new Set(TIMELINE_MASTER_DATA.map(v => v.monthsOffset))];
+
+      // 預防接種：軌道上方的直立膠囊（已過＝實心、未到＝空心），手機上也不會互相重疊
+      const ticks = vaccineMonths.map(m => `
+        <span class="ruler-mark" style="left:${pct(m)}; top:-15px" title="${m === 0 ? '出生' : m + '個月'}預防接種">
+          <span class="block w-2 h-4 rounded-full ${m <= pos ? 'bg-apricot-dark' : 'bg-white border-2 border-apricot-dark'}"></span>
+        </span>`).join('');
+
+      // 發展檢核：圓點；已完成＝綠色打勾、建議進一步檢查＝紅色驚嘆號、未填＝空心
+      const dots = SCREENING_STAGES.map(stage => {
+        const m = stageMonths[stage.id];
+        const ans = appState.screeningAnswers[stage.id] || {};
+        const ev = evaluateStageScreening(stage, ans, ageInfo);
+        const done = ev.answeredCount === ev.totalCount;
+        let cls = 'bg-white border-[3px] border-cocoa-subtle text-transparent', mark = '';
+        if (m <= pos) cls = 'bg-white border-[3px] border-apricot-dark text-transparent';
+        if (done) { cls = 'bg-sage border-2 border-white text-white'; mark = '✓'; }
+        if (ev.isNotPassing) { cls = 'bg-coral border-2 border-white text-white'; mark = '!'; }
+        return `<button type="button" onclick="goFillStage('${stage.id}')" class="ruler-mark flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-black leading-none shadow-sm ${cls} cursor-pointer" style="left:${pct(m)}" title="${stage.shortTitle}發展檢核" aria-label="${stage.shortTitle}發展檢核">${mark}</button>`;
+      }).join('');
+
+      const labels = [0, 6, 12, 18, 24, 30, 36].map(m => `
+        <span class="absolute -translate-x-1/2 whitespace-nowrap text-[11px] font-bold ${m <= pos ? 'text-cocoa' : 'text-cocoa-subtle'}" style="left:${pct(m)}">${m === 0 ? '出生' : m % 12 === 0 ? (m / 12) + '歲' : m + '月'}</span>`).join('');
+
+      box.innerHTML = `
+        <div class="px-2 pt-5">
+          <div class="ruler-track">
+            <div class="ruler-fill" style="width:${pct(pos)}"></div>
+            ${ticks}
+            ${dots}
+            <span class="ruler-sun" style="left:${pct(pos)}" title="寶寶現在的位置"></span>
+          </div>
+          <div class="relative h-5 mt-2">${labels}</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-2 text-xs sm:text-sm font-bold text-cocoa pt-1">
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="shrink-0 w-5 h-5 rounded-full bg-sun border-2 border-white shadow"></span>寶寶現在位置</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="shrink-0 w-5 h-5 rounded-full bg-white border-[3px] border-cocoa-subtle"></span>發展檢核（未填）</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="shrink-0 w-5 flex justify-center"><span class="w-2 h-4 rounded-full bg-apricot-dark"></span></span>💉 預防接種</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-sage text-white text-[11px] font-black">✓</span>檢核已完成</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-coral text-white text-[11px] font-black">!</span>建議進一步檢查</span>
+        </div>`;
+    }
+
+    function syncProfileUI(autoSelectStage = false) {
+      document.getElementById('inputBabyName').value = appState.profile.name;
+      document.getElementById('inputBirthDate').value = appState.profile.birthDate;
+      document.getElementById('inputDistrict').value = appState.profile.district;
+
+      const ageInfo = calculateBabyAge(appState.profile.birthDate);
+      const { stage: targetStage, isExact } = getEligibleOrNearestStage(ageInfo);
+
+      document.getElementById('displayExactAge').textContent = ageInfo.label;
+      document.getElementById('badgeTotalDays').textContent = `出生第 ${ageInfo.totalDays} 天`;
+      renderGrowthRuler(ageInfo);
+
+      const bannerSlot = document.getElementById('eligibleStageBannerSlot');
+      if (isExact) {
+        bannerSlot.innerHTML = `
+          <button type="button" onclick="goFillStage('${targetStage.id}')"
+            class="btn-touch inline-flex flex-wrap items-center gap-x-1.5 px-3.5 py-2 rounded-xl bg-sun hover:brightness-95 text-cocoa text-sm font-black cursor-pointer text-left">
+            <span>★ 現在該做：${escapeHtml(targetStage.shortTitle)}發展檢核</span><span class="font-bold">(點一下進行填寫)</span>
+          </button>
+        `;
+      } else {
+        bannerSlot.innerHTML = `
+          <span class="inline-block text-xs font-bold text-cocoa-muted bg-white/80 px-2.5 py-1 rounded-full border border-sand">
+            目前不在標準檢核月齡區間（最近階段：${escapeHtml(targetStage.shortTitle)}）
+          </span>
+        `;
+      }
+
+      document.querySelectorAll('.js-baby-name').forEach(el => {
+        el.textContent = appState.profile.name || '寶寶';
+      });
+      document.querySelectorAll('.js-baby-district').forEach(el => {
+        el.textContent = appState.profile.district;
+      });
+
+      if (autoSelectStage) {
+        appState.activeStageId = targetStage.id;
+      }
+
+    }
+
+    function bindProfileListeners() {
+      document.getElementById('inputBabyName').addEventListener('input', (e) => {
+        appState.profile.name = e.target.value.trim() || '寶寶';
+        saveStateToStorage();
+        syncProfileUI(false);
+        renderTimeline();
+      });
+
+      document.getElementById('inputBirthDate').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        appState.profile.birthDate = e.target.value;
+        saveStateToStorage();
+        syncProfileUI(true);
+        renderTimeline();
+        renderScreeningTabs();
+        renderScreeningStage();
+        showToast('已更新寶寶出生日期並重新計算適齡檢核區間！', 'success');
+      });
+
+      document.getElementById('inputDistrict').addEventListener('change', (e) => {
+        appState.profile.district = e.target.value;
+        saveStateToStorage();
+        syncProfileUI(false);
+        showToast(`已更新居住行政區為「${appState.profile.district}」`, 'success');
+      });
+    }
+
+    /** 切到發展檢核分頁並捲到該階段檢核表起始處 */
+    function goFillStage(stageId) {
+      jumpToStage(stageId);
+      setTimeout(() => {
+        // 捲到該階段檢核表的起始處（「第 N / 9 階段」標題）
+        document.getElementById('screeningQuestionnaireCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    function jumpToStage(stageId) {
+      appState.activeStageId = stageId;
+      switchParentTab('screening');
+      renderScreeningTabs();
+      renderScreeningStage();
+    }
+
+    /*************************************************************************
+     * 11. 家長主分頁切換
+     *************************************************************************/
+    function switchParentTab(tabId) {
+      appState.activeParentTab = tabId;
+
+      document.querySelectorAll('.parent-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById(`panel-${tabId}`);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.parent-tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabId;
+        btn.className = isCurrent
+          ? 'parent-tab-btn btn-touch py-3 px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer bg-apricot-dark text-white'
+          : 'parent-tab-btn btn-touch py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer text-cocoa-muted hover:bg-cream hover:text-cocoa';
+      });
+
+      document.querySelectorAll('.mobile-parent-tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabId;
+        btn.className = isCurrent
+          ? 'mobile-parent-tab-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold cursor-pointer text-cocoa bg-sun-light'
+          : 'mobile-parent-tab-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold cursor-pointer text-cocoa-muted';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabId === 'timeline') renderTimeline();
+      if (tabId === 'screening') {
+        renderScreeningTabs();
+        renderScreeningStage();
+      }
+      if (tabId === 'resources') renderResourcesList();
+    }
+
+    /*************************************************************************
+     * 12. 分頁一：0-3歲成長時間軸渲染（極簡「待完成 / 已完成」膠囊與日曆匯出）
+     *************************************************************************/
+    function keyToDate(key) {
+      return addMonthsClamped(appState.profile.birthDate, Math.floor(key / 100), key % 100);
+    }
+
+    function buildScreeningTimelineItems() {
+      const nominalMonths = { '4m': 4, '6m': 6, '9m': 9, '12m': 12, '15m': 15, '18m': 18, '24m': 24, '30m': 30, '36m': 36 };
+      return SCREENING_STAGES.map((stage, idx) => {
+        const m = nominalMonths[stage.id];
+        const start = formatYMD(keyToDate(stage.minKey));
+        const end = formatYMD(keyToDate(stage.maxKey));
+        const n = idx + 1;
+        return {
+          id: `scr_${stage.id}`,
+          type: 'screening',
+          stageId: stage.id,
+          monthsOffset: m,
+          loc: 'home',
+          title: V(`【第${n}階段】${stage.shortTitle} 兒童發展檢核（Taipei-II）`,
+            `Development checklist – stage ${n} (${m} months)`,
+            `Bảng kiểm tra phát triển – giai đoạn ${n} (${m} tháng)`,
+            `Daftar periksa perkembangan – tahap ${n} (${m} bulan)`,
+            `แบบคัดกรองพัฒนาการ – ระยะที่ ${n} (${m} เดือน)`),
+          subtitle: V(`建議於 ${start} ～ ${end}（${stage.ageRangeText}）期間完成本階段檢核，可直接在本APP「發展檢核」分頁填寫。`,
+            `Recommended window: ${start} – ${end}. You can fill it in on the "Development check" tab of this app.`,
+            `Thời gian khuyến nghị: ${start} – ${end}. Có thể điền ngay trong mục "Kiểm tra phát triển" của ứng dụng.`,
+            `Waktu yang disarankan: ${start} – ${end}. Dapat diisi di tab "Cek perkembangan" pada aplikasi ini.`,
+            `ช่วงเวลาที่แนะนำ: ${start} – ${end} กรอกได้ที่แท็บ "ตรวจพัฒนาการ" ในแอปนี้`)
+        };
+      });
+    }
+
+    function getEnrichedTimelineItems() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const L = appState.lang;
+      const all = [...TIMELINE_MASTER_DATA, ...buildScreeningTimelineItems()]
+        .map((item, idx) => ({ item, idx }))
+        .sort((x, y) => x.item.monthsOffset - y.item.monthsOffset
+          || (x.item.type === 'vaccine' ? 0 : 1) - (y.item.type === 'vaccine' ? 0 : 1)
+          || x.idx - y.idx)
+        .map(x => x.item);
+
+      return all.map(item => {
+        const targetDateObj = addMonthsClamped(appState.profile.birthDate, item.monthsOffset, 0);
+        const targetDateStr = formatYMD(targetDateObj);
+        let title = item.title, subtitle = item.subtitle;
+        if (item.rota) ({ title, subtitle } = buildRotaText(item.rota, targetDateStr));
+        const diffDays = Math.round((targetDateObj - today) / (1000 * 60 * 60 * 24));
+        const isDone = Boolean(appState.timelineDone[item.id]);
+        return {
+          ...item,
+          ageLabel: ageLabelText(item.monthsOffset),
+          title: title[L] || title.zh,
+          subtitle: subtitle[L] || subtitle.zh,
+          titleZh: title.zh,
+          locationHint: LOC[item.loc][L] || LOC[item.loc].zh,
+          targetDateObj,
+          targetDateStr,
+          diffDays,
+          isDone,
+          isNearFocus: !isDone && diffDays >= -15 && diffDays <= 30
+        };
+      });
+    }
+
+    function renderTimeline() {
+      document.querySelectorAll('.tl-filter-btn').forEach(btn => {
+        const active = btn.dataset.tlFilter === appState.timelineFilter;
+        btn.className = active
+          ? 'tl-filter-btn btn-touch shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border cursor-pointer bg-apricot-dark text-white border-apricot-dark'
+          : 'tl-filter-btn btn-touch shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer bg-white text-cocoa-muted border-sand hover:border-apricot';
+      });
+
+      const allItems = getEnrichedTimelineItems();
+      const doneCount = allItems.filter(i => i.isDone).length;
+      document.getElementById('timelineProgressBar').style.width = `${Math.round((doneCount / allItems.length) * 100)}%`;
+      document.getElementById('timelineProgressText').textContent = `${doneCount}/${allItems.length}`;
+
+      const filtered = allItems.filter(item => {
+        if (appState.timelineFilter === 'vaccine') return item.type === 'vaccine';
+        if (appState.timelineFilter === 'screening') return item.type === 'screening';
+        if (appState.timelineFilter === 'pending') return !item.isDone;
+        return true;
+      });
+
+      const container = document.getElementById('timelineListContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-sand">
+            <div class="text-4xl mb-2">🎉</div>
+            <p class="font-extrabold text-cocoa">太棒了！目前篩選條件下沒有待完成項目。</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isVaccine = item.type === 'vaccine';
+        const typeTag = isVaccine
+          ? `<span class="text-xs font-extrabold text-apricot-dark bg-apricot-light px-2.5 py-0.5 rounded-full">${escapeHtml(t('vaccineTag'))}</span>`
+          : `<span class="text-xs font-extrabold text-sun-dark bg-sun-light px-2.5 py-0.5 rounded-full">${escapeHtml(t('screeningTag'))}</span>`;
+        const cardStyle = item.isDone
+          ? 'border-sand bg-white/70 opacity-80'
+          : item.isNearFocus ? 'border-sun border-2 bg-white shadow-warm' : 'border-sand bg-white';
+        const dotCls = item.isDone ? 'bg-sage' : isVaccine ? 'bg-apricot' : 'bg-sun';
+        const gotoBtn = !isVaccine
+          ? `<button type="button" onclick="jumpToStage('${item.stageId}')" class="btn-touch px-3 py-1.5 rounded-full bg-apricot-dark text-white font-extrabold cursor-pointer">✍️ 前往檢核</button>`
+          : '';
+
+        return `
+          <article class="relative rounded-2xl p-4 sm:p-5 border transition-all ${cardStyle}">
+            <span class="tl-dot ${dotCls}" aria-hidden="true"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div class="notranslate flex items-center gap-2 flex-wrap" translate="no">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-apricot-dark text-white">${escapeHtml(item.ageLabel)}</span>
+                ${typeTag}
+                ${item.isNearFocus ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-sun text-cocoa">${escapeHtml(t('focusLabel'))}</span>` : ''}
+              </div>
+              <button type="button" onclick="toggleTimelineDone('${item.id}')" aria-pressed="${item.isDone}"
+                class="notranslate btn-touch shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border cursor-pointer transition-colors ${item.isDone ? 'bg-sage-light text-sage-dark border-sage-border' : 'bg-cream hover:bg-sand text-cocoa-muted border-sand'}" translate="no">
+                <span>${escapeHtml(item.isDone ? t('doneLabel') : t('todoLabel'))}</span>
+              </button>
+            </div>
+            <div class="notranslate mt-2 space-y-1" translate="no">
+              <h3 class="text-base font-extrabold text-cocoa ${item.isDone ? 'line-through text-cocoa-muted' : ''}">${escapeHtml(item.title)}</h3>
+              ${appState.lang !== 'zh' ? `<p class="text-[11px] text-cocoa-subtle">${escapeHtml(item.titleZh)}</p>` : ''}
+              <p class="text-xs sm:text-sm text-cocoa-muted leading-relaxed">${escapeHtml(item.subtitle)}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-sand/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="notranslate text-cocoa-muted font-bold" translate="no">
+                🗓️ ${escapeHtml(t('suggestedDate'))}：<span class="text-cocoa">${item.targetDateStr}</span>
+                <span class="hidden sm:inline ml-2">• 📍 ${escapeHtml(item.locationHint)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${gotoBtn}
+                <button type="button" onclick="downloadSingleICS('${item.id}')" class="btn-touch px-3 py-1.5 rounded-full bg-apricot-light hover:bg-apricot text-apricot-dark hover:text-white font-extrabold border border-apricot-border cursor-pointer">+ 手機日曆 (.ics)</button>
+                <a href="${buildGoogleCalendarUrl(item)}" target="_blank" rel="noopener noreferrer" class="btn-touch px-3 py-1.5 rounded-full bg-cream hover:bg-sand text-cocoa-muted hover:text-cocoa font-bold border border-sand">Google 日曆</a>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function setTimelineFilter(filter) {
+      appState.timelineFilter = filter;
+      renderTimeline();
+    }
+
+    function toggleTimelineDone(itemId) {
+      appState.timelineDone[itemId] = !appState.timelineDone[itemId];
+      saveStateToStorage();
+      renderTimeline();
+      showToast(
+        appState.timelineDone[itemId] ? '✓ 已完成並記錄' : '已恢復為待完成',
+        'info'
+      );
+    }
+
+    function escapeICSValue(text) {
+      return String(text || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
+
+    function formatICSDateAllDay(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}${m}${d}`;
+    }
+
+    function formatICSTimestampUTC(dateObj) {
+      return dateObj.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    }
+
+    function buildVEventBlock(item) {
+      const babyName = appState.profile.name || '寶寶';
+      const startStr = formatICSDateAllDay(item.targetDateObj);
+      const nextDay = new Date(item.targetDateObj);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const endStr = formatICSDateAllDay(nextDay);
+      const stamp = formatICSTimestampUTC(new Date());
+
+      const summary = `【${babyName}育兒提醒】${item.ageLabel} - ${item.title}`;
+      const description = `${item.subtitle}\n建議地點：${item.locationHint}\n（由「高雄暖心育兒通」建立，請攜帶兒童健康手冊與健保卡）`;
+
+      return [
+        'BEGIN:VEVENT',
+        `UID:${item.id}-${startStr}@kaohsiung-warm-parenting`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${startStr}`,
+        `DTEND;VALUE=DATE:${endStr}`,
+        `SUMMARY:${escapeICSValue(summary)}`,
+        `DESCRIPTION:${escapeICSValue(description)}`,
+        `LOCATION:${escapeICSValue('高雄市' + appState.profile.district + ' ' + item.locationHint)}`,
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeICSValue('提前3天提醒：' + summary)}`,
+        'TRIGGER:-P3D',
+        'END:VALARM',
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeICSValue('明天就是重要育兒日程：' + summary)}`,
+        'TRIGGER:-P1D',
+        'END:VALARM',
+        'END:VEVENT'
+      ].join('\r\n');
+    }
+
+    function triggerICSDownload(filename, veventsArray) {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Kaohsiung Warm Parenting//0-3 Baby Care//ZH',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        ...veventsArray,
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSingleICS(itemId) {
+      const items = getEnrichedTimelineItems();
+      const target = items.find(i => i.id === itemId);
+      if (!target) return;
+
+      const vevent = buildVEventBlock(target);
+      const safeName = `${appState.profile.name || '寶寶'}_${target.id}.ics`;
+      triggerICSDownload(safeName, [vevent]);
+      showToast('已下載手機日曆檔 (.ics)，點擊開啟即可加入行事曆！', 'success');
+    }
+
+    function downloadAllIncompleteICS() {
+      const incompleteItems = getEnrichedTimelineItems().filter(i => !i.isDone);
+      if (incompleteItems.length === 0) {
+        showToast('目前所有項目皆已完成，無需匯出未完成時程！', 'info');
+        return;
+      }
+
+      const vevents = incompleteItems.map(buildVEventBlock);
+      const filename = `${appState.profile.name || '寶寶'}_0至3歲全部未完成育兒時程.ics`;
+      triggerICSDownload(filename, vevents);
+      showToast(`已成功匯出 ${incompleteItems.length} 項未完成時程至手機日曆檔 (.ics)！`, 'success');
+    }
+
+    function buildGoogleCalendarUrl(item) {
+      const babyName = appState.profile.name || '寶寶';
+      const startStr = formatICSDateAllDay(item.targetDateObj);
+      const nextDay = new Date(item.targetDateObj);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const endStr = formatICSDateAllDay(nextDay);
+
+      const text = encodeURIComponent(`【${babyName}育兒提醒】${item.ageLabel} - ${item.title}`);
+      const details = encodeURIComponent(`${item.subtitle}\n建議地點：${item.locationHint}\n（請攜帶兒童健康手冊與健保卡）`);
+      const location = encodeURIComponent(`高雄市${appState.profile.district}`);
+
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${startStr}/${endStr}&details=${details}&location=${location}`;
+    }
+
+    /*************************************************************************
+     * 13. 分頁二：0-3歲（9階段）兒童發展檢核與早療轉介邏輯
+     *************************************************************************/
+    function evaluateStageScreening(stage, stageAns, ageInfo) {
+      const age = ageInfo || calculateBabyAge(appState.profile.birthDate);
+      let starShadedCount = 0;
+      let nonStarShadedCount = 0;
+      const shadedQuestions = [];
+      const retestPending = [];
+
+      stage.questions.forEach(q => {
+        const ans = stageAns[q.id];
+        if (!ans || ans !== q.shadedAnswer) return;
+        if (q.retestMonths && age.totalMonths < q.retestMonths) {
+          retestPending.push(q);
+          return;
+        }
+        shadedQuestions.push(q);
+        if (q.isStar) starShadedCount += 1; else nonStarShadedCount += 1;
+      });
+
+      const concern = Boolean(stageAns.__concern);
+      const totalShaded = starShadedCount + nonStarShadedCount;
+      return {
+        starShadedCount,
+        nonStarShadedCount,
+        totalShaded,
+        shadedQuestions,
+        retestPending,
+        concern,
+        isNotPassing: totalShaded >= 2 || starShadedCount >= 1 || concern,
+        answeredCount: stage.questions.filter(q => Boolean(stageAns[q.id])).length,
+        totalCount: stage.questions.length
+      };
+    }
+
+    function toggleStageConcern(stageId, checked) {
+      if (!appState.screeningAnswers[stageId]) appState.screeningAnswers[stageId] = {};
+      if (checked) appState.screeningAnswers[stageId].__concern = true;
+      else delete appState.screeningAnswers[stageId].__concern;
+      saveStateToStorage();
+      renderScreeningTabs();
+      renderScreeningStage();
+    }
+
+    function renderStageFigure(stage) {
+      if (!stage.figure) return '';
+      const objs = [['✏️', '筆'], ['👟', '鞋子'], ['🔑', '鑰匙'], ['🐟', '魚'], ['✈️', '飛機'], ['☕', '杯子']];
+      const objGrid = objs.map(([e, n]) => `
+        <div class="bg-white rounded-2xl border border-sand flex flex-col items-center justify-center py-3">
+          <span class="text-4xl sm:text-5xl leading-none" aria-hidden="true">${e}</span>
+          <span class="text-[11px] text-cocoa-subtle mt-1">${n}</span>
+        </div>`).join('');
+      const fig1for36 = stage.figure === 'objects36' ? `
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold text-cocoa">圖1（第5題：模仿畫垂直線）</div>
+          <div class="bg-white rounded-2xl border border-sand p-4 flex flex-col items-center gap-6">
+            <span class="text-4xl" aria-hidden="true">🐝</span>
+            <span class="text-4xl" aria-hidden="true">🪴</span>
+          </div>
+          <p class="text-[11px] text-cocoa-muted">大人先在紙上蜜蜂與花盆之間畫一條直線示範，再請孩子模仿畫。</p>
+        </div>` : '';
+      const label = stage.figure === 'objects36' ? '圖2（第8～10題）' : '圖1（實作題）';
+      return `
+        <div class="rounded-2xl bg-cream border border-sand p-3.5 space-y-3">
+          <div class="text-sm font-black text-cocoa">🖼️ 實作題圖示</div>
+          <div class="grid grid-cols-1 ${stage.figure === 'objects36' ? 'md:grid-cols-[180px_1fr]' : ''} gap-3">
+            ${fig1for36}
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold text-cocoa">${label}</div>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">${objGrid}</div>
+            </div>
+          </div>
+          <p class="notranslate text-[11px] text-cocoa-muted" translate="no">ⓘ ${escapeHtml(t('figureNote'))}
+            <a href="${TAIPEI_CHECKLIST_PAGE}" target="_blank" rel="noopener noreferrer" class="underline text-apricot-dark font-bold">臺北市學齡前兒童發展檢核表 ↗</a></p>
+        </div>`;
+    }
+
+    function renderScreeningStage() {
+      const stageIndex = SCREENING_STAGES.findIndex(s => s.id === appState.activeStageId);
+      const stage = SCREENING_STAGES[stageIndex >= 0 ? stageIndex : 1];
+      const stageAns = appState.screeningAnswers[stage.id] || {};
+      const ageInfo = calculateBabyAge(appState.profile.birthDate);
+      const isEligible = isStageEligibleForAge(stage, ageInfo);
+      const evalRes = evaluateStageScreening(stage, stageAns, ageInfo);
+
+      document.getElementById('stageHeaderBadge').textContent = `第 ${stageIndex + 1} / ${SCREENING_STAGES.length} 階段`;
+      document.getElementById('stageAgeIntervalBadge').textContent = `適用年齡區間：${stage.ageRangeText}`;
+      document.getElementById('stageHeaderTitle').textContent = `${stage.fullTitle}（共 ${stage.questions.length} 題）`;
+      document.getElementById('stageAnswerProgress').textContent = `已作答 ${evalRes.answeredCount} / ${evalRes.totalCount} 題`;
+
+      document.getElementById('stageEligibilityHighlightBadge').innerHTML = isEligible
+        ? `<span class="inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-full bg-sun text-cocoa">★ 目前適齡階段</span>`
+        : '';
+
+      document.getElementById('stageActionArea').innerHTML = isEligible
+        ? `<button type="button" onclick="scrollToFirstChecklistItem()" class="btn-touch px-4 py-2.5 rounded-2xl bg-apricot hover:bg-apricot-dark text-white font-black text-xs sm:text-sm shadow-sm cursor-pointer">✍️ 立即填寫本階段檢核表</button>`
+        : `<span class="inline-block text-xs font-bold px-3 py-2 rounded-2xl bg-sand text-cocoa-muted border border-apricot-border/50">非目前適齡階段（適用：${escapeHtml(stage.ageRangeText)}，目前僅供瀏覽參考）</span>`;
+
+      const noteHtml = stage.note
+        ? `<p class="text-xs font-bold text-cocoa-muted bg-cream border border-sand rounded-2xl px-3.5 py-2">📝 ${escapeHtml(stage.note)}</p>`
+        : '';
+
+      const listContainer = document.getElementById('screeningQuestionsList');
+      listContainer.innerHTML = noteHtml + stage.questions.map((q, idx) => {
+        const userAns = stageAns[q.id];
+        const isAnswered = Boolean(userAns);
+        const fallsInShaded = isAnswered && userAns === q.shadedAnswer;
+        const isPendingRetest = fallsInShaded && evalRes.retestPending.includes(q);
+        const isNormalPass = isAnswered && userAns !== q.shadedAnswer;
+
+        let cardClass = 'border-sand bg-white';
+        if (isNormalPass) cardClass = 'border-sage-border bg-sage-light/30';
+        if (fallsInShaded) cardClass = isPendingRetest ? 'border-amber-300 border-2 bg-amber-50/60' : 'border-coral border-2 bg-coral-light/45';
+
+        const optionClass = (val) => {
+          const isShadedBox = q.shadedAnswer === val;
+          if (userAns === val) return isShadedBox ? 'bg-coral text-white border-coral shadow-sm' : 'bg-sage text-white border-sage shadow-sm';
+          return isShadedBox ? 'shaded-option hover:bg-amber-100/70 text-cocoa border-cocoa-subtle/60' : 'bg-white hover:bg-sand/70 text-cocoa border-apricot-border';
+        };
+        const shadedTag = (val) => q.shadedAnswer === val
+          ? `<span class="text-[10px] font-extrabold ${userAns === val ? 'text-white/90' : 'text-cocoa-muted'}">網底</span>`
+          : '<span class="text-[10px] opacity-0">一般</span>';
+
+        const statusTag = isNormalPass
+          ? '<span class="text-xs font-extrabold text-sage-dark">✔ 符合發展預期</span>'
+          : isPendingRetest
+          ? `<span class="text-xs font-extrabold text-amber-800">⏳ 滿${q.retestMonths}個月再測</span>`
+          : fallsInShaded ? '<span class="text-xs font-extrabold text-coral-dark">⚠ 答案落在網底</span>' : '';
+
+        return `
+          <div class="rounded-2xl p-4 border transition-all ${cardClass}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-black px-2 py-0.5 rounded-lg bg-sand text-cocoa-muted">第 ${idx + 1} 題</span>
+                  ${q.isStar ? '<span class="text-xs font-black px-2 py-0.5 rounded-full bg-coral text-white">★ 星號題</span>' : ''}
+                  ${q.isPractical ? '<span class="text-xs font-black px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">🖼️ 實作</span>' : ''}
+                  ${statusTag}
+                </div>
+                <p class="text-sm sm:text-base font-bold text-cocoa leading-relaxed">${q.isStar ? '<span class="text-coral">★ </span>' : ''}${escapeHtml(q.text)}</p>
+                ${appState.lang !== 'zh' ? `<p class="notranslate text-[11px] text-cocoa-subtle leading-relaxed" translate="no">中文原文：${escapeHtml(q.text)}</p>` : ''}
+                ${isPendingRetest ? `<p class="notranslate text-[11px] font-bold text-amber-800" translate="no">${escapeHtml(t('retestNote', { m: q.retestMonths }))}</p>` : ''}
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 sm:w-52 shrink-0 pt-1 sm:pt-0">
+                <button type="button" onclick="answerScreeningQuestion('${stage.id}', '${q.id}', 'yes')" class="btn-touch relative py-3 px-3 rounded-xl border-2 text-base font-black cursor-pointer flex flex-col items-center justify-center ${optionClass('yes')}">
+                  <span>是</span>${shadedTag('yes')}
+                </button>
+                <button type="button" onclick="answerScreeningQuestion('${stage.id}', '${q.id}', 'no')" class="btn-touch relative py-3 px-3 rounded-xl border-2 text-base font-black cursor-pointer flex flex-col items-center justify-center ${optionClass('no')}">
+                  <span>否</span>${shadedTag('no')}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('') + renderStageFigure(stage) + `
+        <label class="flex items-start gap-3 rounded-2xl p-4 border ${evalRes.concern ? 'border-coral border-2 bg-coral-light/45' : 'border-sand bg-white'} cursor-pointer">
+          <input type="checkbox" class="mt-1 w-5 h-5 accent-coral shrink-0" ${evalRes.concern ? 'checked' : ''} onchange="toggleStageConcern('${stage.id}', this.checked)" />
+          <span class="text-sm sm:text-base font-bold text-cocoa leading-relaxed">
+            <span class="notranslate" translate="no">${escapeHtml(t('concernLabel'))}</span>
+            <span class="block text-xs font-medium text-cocoa-muted mt-0.5">勾選後即建議進一步檢查（依檢核表規定）。</span>
+          </span>
+        </label>`;
+
+      renderScreeningResultBelow(stage, stageAns, evalRes);
+    }
+
+    function renderScreeningResultBelow(stage, stageAns, evalRes) {
+      const container = document.getElementById('screeningResultBelowContainer');
+      const hasInput = evalRes.answeredCount > 0 || evalRes.concern;
+
+      const downloadBarHtml = hasInput ? `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-apricot-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div>
+            <div class="text-sm font-black text-cocoa">📄 保存本次發展檢核紀錄</div>
+            <p class="text-xs text-cocoa-muted mt-0.5">
+              已完成 ${evalRes.answeredCount} / ${evalRes.totalCount} 題（★題落在網底 ${evalRes.starShadedCount} 題、一般題落在網底 ${evalRes.nonStarShadedCount} 題${evalRes.retestPending.length ? `、待滿月再測 ${evalRes.retestPending.length} 題` : ''}），可下載報告就醫時給醫師參考。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="downloadScreeningResultReport()" class="btn-touch px-4 py-2.5 rounded-2xl bg-apricot hover:bg-apricot-dark text-white font-extrabold text-xs sm:text-sm shadow-sm cursor-pointer">📥 下載檢核報告 (.html)</button>
+            <button type="button" onclick="window.print()" class="btn-touch px-3.5 py-2.5 rounded-2xl bg-sand hover:bg-apricot-light text-cocoa font-bold text-xs sm:text-sm cursor-pointer">🖨️ 列印 / 存PDF</button>
+          </div>
+        </div>` : '';
+
+      const retestHtml = evalRes.retestPending.length ? `
+        <div class="rounded-2xl p-4 bg-amber-50 border border-amber-200 space-y-1.5">
+          <div class="text-sm font-black text-amber-900">⏳ 待滿月再測（暫不列入判定）</div>
+          <ul class="text-xs text-cocoa space-y-1">${evalRes.retestPending.map(q => `<li>• ${escapeHtml(q.text)}　→ 請於滿 ${q.retestMonths} 個月（${formatYMD(addMonthsClamped(appState.profile.birthDate, q.retestMonths, 0))} 起）再測</li>`).join('')}</ul>
+        </div>` : '';
+
+      const referralCentersHtml = KH_REFERRAL_CENTERS.map(rc => `
+        <div class="bg-white rounded-2xl p-3 border border-coral-border/70 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-cocoa">${escapeHtml(rc.name)}</div>
+            <div class="text-[11px] text-cocoa-muted">${escapeHtml(rc.note)}</div>
+          </div>
+          <a href="tel:${rc.dial}" class="notranslate btn-touch shrink-0 px-3 py-2 rounded-xl bg-apricot-light hover:bg-apricot text-apricot-dark hover:text-white text-xs font-extrabold border border-apricot-border whitespace-nowrap" translate="no">📞 ${escapeHtml(rc.phone)}</a>
+        </div>`).join('');
+
+      const hospitalsHtml = KH_EVAL_HOSPITALS.map(h => {
+        const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' ' + h.address)}`;
+        return `
+          <div class="bg-white rounded-2xl p-3 border border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-cocoa">${escapeHtml(h.name)}</div>
+              <div class="notranslate text-[11px] text-cocoa-muted mt-0.5" translate="no">📍 ${escapeHtml(h.address)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a href="tel:${h.dial}" class="notranslate btn-touch px-3 py-2 rounded-xl bg-sage-light hover:bg-sage text-sage-dark hover:text-white text-xs font-extrabold border border-sage-border whitespace-nowrap" translate="no">📞 ${escapeHtml(h.phone)}</a>
+              <a href="${mapLink}" target="_blank" rel="noopener noreferrer" class="btn-touch px-2.5 py-2 rounded-xl bg-cream hover:bg-sand text-cocoa text-xs font-bold border border-sand whitespace-nowrap">🗺️ 導航</a>
+            </div>
+          </div>`;
+      }).join('');
+
+      if (evalRes.isNotPassing) {
+        const shadedItemsHtml = evalRes.shadedQuestions.map(q => `
+          <li class="text-xs sm:text-sm font-bold text-cocoa bg-white/95 px-3.5 py-2.5 rounded-xl border border-coral-border">
+            ${q.isStar ? '<span class="text-coral">★ </span>' : ''}${escapeHtml(q.text)}
+            <span class="block sm:inline text-coral-dark font-black mt-0.5 sm:mt-0 sm:ml-2">（您的填答：「${stageAns[q.id] === 'yes' ? '是' : '否'}」— 落在網底）</span>
+          </li>`).join('') + (evalRes.concern ? `
+          <li class="text-xs sm:text-sm font-bold text-cocoa bg-white/95 px-3.5 py-2.5 rounded-xl border border-coral-border">填寫人認為孩子有其他不尋常的功能或行為表現</li>` : '');
+
+        const reasons = [];
+        if (evalRes.starShadedCount >= 1) reasons.push(`★題落在網底 ${evalRes.starShadedCount} 題`);
+        if (evalRes.totalShaded >= 2) reasons.push(`共 ${evalRes.totalShaded} 題落在網底`);
+        if (evalRes.concern) reasons.push('填寫人認為有其他不尋常表現');
+
+        container.innerHTML = `
+          ${downloadBarHtml}
+          <div class="rounded-2xl p-5 sm:p-6 bg-coral-light border-2 border-coral shadow-warm space-y-4 animate-fade-up">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-2">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-coral text-white text-xs font-black tracking-wide">早期療育黃金期提醒 (0-3歲)</span>
+                <h3 class="notranslate text-base sm:text-lg font-black text-coral-dark leading-snug" translate="no">${escapeHtml(t('failTitle'))}</h3>
+                <p class="notranslate text-xs sm:text-sm text-cocoa leading-relaxed" translate="no">${escapeHtml(t('failBody'))}</p>
+                <p class="text-xs font-bold text-coral-dark">判定依據：${escapeHtml(reasons.join('；'))}</p>
+              </div>
+              <div class="flex flex-col gap-2 shrink-0 no-print">
+                <a href="#referralCentersBlock" class="notranslate btn-touch text-center px-4 py-3 rounded-2xl bg-white hover:bg-apricot-light text-coral-dark border-2 border-coral font-black text-sm" translate="no">${escapeHtml(t('callCenters'))}</a>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-apricot-border space-y-2">
+              <p class="text-xs sm:text-sm font-bold text-cocoa leading-relaxed">🏥 高雄市針對未滿7歲幼兒提供「免費兒童發展篩檢」及「兒童發展聯合評估」服務，家長可依孩子狀況選擇篩檢院所或評估醫院。</p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="${KH_OFFICIAL_SCREENING_URL}" target="_blank" rel="noopener noreferrer" class="btn-touch inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-apricot hover:bg-apricot-dark text-white text-xs sm:text-sm font-extrabold shadow-sm">🔗 衛生局篩檢與聯評機構名單 ↗</a>
+                <button type="button" onclick="switchParentTab('resources')" class="btn-touch px-3.5 py-2.5 rounded-xl bg-sage-light hover:bg-sage text-sage-dark hover:text-white text-xs font-extrabold border border-sage-border cursor-pointer no-print">📍 依行政區查詢診所/醫院</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold text-coral-dark">📌 需留意項目明細：</div>
+              <ul class="space-y-1.5">${shadedItemsHtml}</ul>
+            </div>
+
+            <div id="referralCentersBlock" class="space-y-2 pt-2 border-t border-coral-border scroll-mt-24">
+              <h4 class="text-sm font-extrabold text-cocoa">☎️ 高雄市早期療育通報轉介與諮詢窗口（點擊直接撥號）</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${referralCentersHtml}</div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-coral-border">
+              <h4 class="text-sm font-extrabold text-cocoa">🏥 高雄市兒童發展聯合評估中心醫院</h4>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">${hospitalsHtml}</div>
+            </div>
+          </div>
+          ${retestHtml}`;
+        return;
+      }
+
+      if (evalRes.answeredCount === evalRes.totalCount) {
+        const singleNote = evalRes.totalShaded === 1
+          ? `<p class="text-xs font-bold text-apricot-dark bg-white/90 p-3 rounded-2xl border border-apricot-border mt-2">💡 本次有 1 題一般題落在網底，尚未達轉介標準；建議日常多陪伴練習，並於下次兒童預防保健或發展篩檢時請醫師一併確認。</p>`
+          : '';
+        container.innerHTML = `
+          ${downloadBarHtml}
+          <div class="rounded-2xl p-5 sm:p-6 bg-sage-light border-2 border-sage shadow-warm space-y-2 animate-fade-up">
+            <div class="flex items-center gap-2.5">
+              <span class="text-3xl">🎉</span>
+              <div>
+                <h3 class="notranslate text-base sm:text-lg font-black text-sage-dark" translate="no">${escapeHtml(appState.profile.name || '寶寶')}・${escapeHtml(stage.shortTitle)}：${escapeHtml(t('passTitle'))}</h3>
+                <p class="text-xs sm:text-sm text-cocoa-muted mt-0.5">您細心的日常陪伴與觀察是寶寶成長最強大的支持，請依時程定期檢核，並配合兒童預防保健與免費發展篩檢。</p>
+              </div>
+            </div>
+            ${singleNote}
+          </div>
+          ${retestHtml}`;
+        return;
+      }
+
+      container.innerHTML = downloadBarHtml + retestHtml;
+    }
+
+    function renderScreeningTabs() {
+      const container = document.getElementById('screeningStageTabs');
+      const ageInfo = calculateBabyAge(appState.profile.birthDate);
+
+      container.innerHTML = SCREENING_STAGES.map(stage => {
+        const isSelected = stage.id === appState.activeStageId;
+        const isEligible = isStageEligibleForAge(stage, ageInfo);
+        const stageAns = appState.screeningAnswers[stage.id] || {};
+        const evalRes = evaluateStageScreening(stage, stageAns);
+
+        let statusDot = '';
+        if (evalRes.isNotPassing) {
+          statusDot = '<span class="ml-1 inline-block w-2 h-2 rounded-full bg-coral"></span>';
+        } else if (evalRes.answeredCount === evalRes.totalCount) {
+          statusDot = '<span class="ml-1 inline-block w-2 h-2 rounded-full bg-sage"></span>';
+        }
+
+        // 高醒目「適齡」標籤樣式
+        const eligibleBadge = isEligible
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-black bg-sun text-cocoa">★ 適齡</span>`
+          : '';
+
+        const btnStyle = isSelected
+          ? 'bg-apricot-dark text-white border-apricot-dark shadow-sm'
+          : isEligible
+          ? 'bg-apricot-light hover:bg-apricot/20 text-cocoa border-coral border-2 shadow-sm'
+          : 'bg-cream hover:bg-sand text-cocoa-muted border-sand';
+
+        return `
+          <button
+            type="button"
+            onclick="selectScreeningStage('${stage.id}')"
+            class="btn-touch shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold border cursor-pointer flex items-center ${btnStyle}"
+          >
+            <span>${escapeHtml(stage.shortTitle)}</span>
+            ${eligibleBadge}
+            ${statusDot}
+          </button>
+        `;
+      }).join('');
+      renderGrowthRuler(ageInfo);
+    }
+
+    function selectScreeningStage(stageId) {
+      appState.activeStageId = stageId;
+      renderScreeningTabs();
+      renderScreeningStage();
+    }
+
+    function scrollToFirstChecklistItem() {
+      const listEl = document.getElementById('screeningQuestionsList');
+      if (listEl) {
+        listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('請依寶寶平時自然表現點選「是」或「否」', 'info');
+      }
+    }
+
+    function answerScreeningQuestion(stageId, questionId, choice) {
+      if (!appState.screeningAnswers[stageId]) {
+        appState.screeningAnswers[stageId] = {};
+      }
+      appState.screeningAnswers[stageId][questionId] = choice;
+      saveStateToStorage();
+      renderScreeningTabs();
+      renderScreeningStage();
+    }
+
+    function resetCurrentStageAnswers() {
+      delete appState.screeningAnswers[appState.activeStageId];
+      saveStateToStorage();
+      renderScreeningTabs();
+      renderScreeningStage();
+      showToast('已清除本階段作答紀錄，可重新檢核。', 'info');
+    }
+
+    /*************************************************************************
+     * 14. 下載填寫完的檢核結果報告 (.html)
+     *************************************************************************/
+    function downloadScreeningResultReport() {
+      const stage = SCREENING_STAGES.find(s => s.id === appState.activeStageId) || SCREENING_STAGES[1];
+      const stageAns = appState.screeningAnswers[stage.id] || {};
+      const ageInfo = calculateBabyAge(appState.profile.birthDate);
+      const evalRes = evaluateStageScreening(stage, stageAns, ageInfo);
+      const now = new Date();
+      const reportDate = `${formatYMD(now)} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const statusHeadline = evalRes.isNotPassing
+        ? '⚠️ 建議帶孩子至醫療院所做進一步檢查'
+        : evalRes.answeredCount === evalRes.totalCount
+        ? '✅ 本階段初步檢核符合發展預期'
+        : `⏳ 部分填寫（已完成 ${evalRes.answeredCount} / ${evalRes.totalCount} 題）`;
+
+      const rowsHtml = stage.questions.map((q, idx) => {
+        const ans = stageAns[q.id];
+        const ansLabel = ans === 'yes' ? '是' : ans === 'no' ? '否' : '未填答';
+        const isShaded = ans && ans === q.shadedAnswer;
+        const isRetest = isShaded && evalRes.retestPending.includes(q);
+        const statusText = !ans ? '—' : isRetest ? `⏳ 滿${q.retestMonths}個月再測` : isShaded ? '⚠️ 落在網底' : '✔ 符合預期';
+        const rowBg = isRetest ? '#FFF8E6' : isShaded ? '#FDF0F0' : '#FFFFFF';
+        return `<tr style="background:${rowBg};">
+          <td style="padding:8px;border:1px solid #E5DCD3;text-align:center;font-weight:bold;">${idx + 1}</td>
+          <td style="padding:8px;border:1px solid #E5DCD3;">${q.isStar ? '<strong style="color:#D95B5B;">★ </strong>' : ''}${escapeHtml(q.text)}</td>
+          <td style="padding:8px;border:1px solid #E5DCD3;text-align:center;">${q.shadedAnswer === 'yes' ? '是' : '否'}</td>
+          <td style="padding:8px;border:1px solid #E5DCD3;text-align:center;font-weight:bold;">${ansLabel}</td>
+          <td style="padding:8px;border:1px solid #E5DCD3;text-align:center;font-weight:bold;color:${isShaded && !isRetest ? '#B84343' : '#4D7D59'};">${statusText}</td>
+        </tr>`;
+      }).join('');
+
+      const reportHtml = `<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>${escapeHtml(appState.profile.name)} ${escapeHtml(stage.shortTitle)} 兒童發展檢核紀錄</title>
+<style>
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#3D322C;background:#FFFBF5;padding:20px;line-height:1.6}
+.c{max-width:860px;margin:0 auto;background:#fff;border:2px solid #F3C6B1;border-radius:20px;padding:24px}
+h1{color:#C96A42;margin:0 0 6px;font-size:21px}.meta{background:#FDF0E8;padding:12px 16px;border-radius:14px;margin:14px 0;font-size:14px}
+.r{padding:14px;border-radius:14px;margin-bottom:16px;border:2px solid ${evalRes.isNotPassing ? '#D95B5B' : '#6B9E78'};background:${evalRes.isNotPassing ? '#FDF0F0' : '#EEF5F0'}}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#F7EFE5;padding:8px;border:1px solid #E5DCD3}
+.f{margin-top:18px;padding:12px;background:#F7EFE5;border-radius:12px;font-size:12.5px}
+</style></head><body><div class="c">
+<h1>🧸 高雄暖心育兒通・兒童發展檢核紀錄</h1>
+<div style="font-size:13px;color:#6E5D54;">產出時間：${reportDate}｜檢核工具：臺北市學齡前兒童發展檢核表（Taipei-II）</div>
+<div class="meta"><strong>寶寶小名：</strong>${escapeHtml(appState.profile.name)}｜<strong>出生日期：</strong>${escapeHtml(appState.profile.birthDate)}｜<strong>檢核時年齡：</strong>${escapeHtml(ageInfo.label)}｜<strong>居住區：</strong>高雄市${escapeHtml(appState.profile.district)}<br/>
+<strong>檢核階段：</strong>${escapeHtml(stage.fullTitle)}（適用：${escapeHtml(stage.ageRangeText)}）</div>
+<div class="r"><div style="font-size:16px;font-weight:900;margin-bottom:4px;">初步檢核結果：${statusHeadline}</div>
+<div style="font-size:13px;">★題落在網底：<strong>${evalRes.starShadedCount}</strong> 題｜一般題落在網底：<strong>${evalRes.nonStarShadedCount}</strong> 題｜待滿月再測：<strong>${evalRes.retestPending.length}</strong> 題｜填寫人認為有其他不尋常表現：<strong>${evalRes.concern ? '是' : '否'}</strong></div>
+<p style="margin:8px 0 0;font-size:12.5px;">判定規則：有任何 2 題答案落在網底，或★題任何 1 題落在網底，或填寫人認為兒童有其他不尋常的功能或行為表現，請至醫療院所做進一步檢查。</p></div>
+<table><thead><tr><th style="width:44px">題號</th><th>檢核項目</th><th style="width:64px">網底答案</th><th style="width:64px">家長填答</th><th style="width:110px">判讀</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+<div class="f"><strong>高雄市諮詢窗口：</strong><br/>• 社會局兒童福利服務中心（早療通報轉介）(07) 385-0535 ｜ 三民兒童早期療育發展中心 (07) 398-5011 ｜ 市民專線 1999<br/>
+• 衛生局兒童發展篩檢與聯評機構名單：<a href="${KH_OFFICIAL_SCREENING_URL}">${KH_OFFICIAL_SCREENING_URL}</a><br/>
+※ 本紀錄為家長居家初步檢核，不能取代醫師診斷。</div>
+</div></body></html>`;
+
+      const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${appState.profile.name || '寶寶'}_${stage.shortTitle}_發展檢核紀錄.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載檢核紀錄，就醫時可給醫師參考', 'success');
+    }
+
+    /*************************************************************************
+     * 15. 自行初篩動作圖解卡片與放大彈窗
+     *************************************************************************/
+    function renderSelfScreeningIllustrations() {
+      const grid = document.getElementById('selfScreeningIllustrationsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = SELF_SCREENING_ILLUSTRATIONS.map(item => `
+        <button
+          type="button"
+          onclick="openIllustrationModal('${item.id}')"
+          class="btn-touch text-left bg-cream hover:bg-apricot-light/60 rounded-2xl p-3 border border-sand hover:border-apricot flex flex-col justify-between gap-2 cursor-pointer group"
+        >
+          <div class="w-full overflow-hidden rounded-xl border border-sand/80 bg-white">
+            ${item.svg}
+          </div>
+          <div class="space-y-0.5">
+            <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-apricot-light text-apricot-dark">
+              ${escapeHtml(item.ageTag)}
+            </span>
+            <div class="text-xs sm:text-sm font-black text-cocoa group-hover:text-apricot-dark">
+              ${escapeHtml(item.title)}
+            </div>
+            <p class="text-[11px] text-cocoa-muted line-clamp-2">
+              ${escapeHtml(item.shortHint)}
+            </p>
+          </div>
+          <div class="text-[11px] font-extrabold text-apricot-dark pt-1">
+            🔍 點擊查看圖解步驟 →
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openIllustrationModal(illId) {
+      const item = SELF_SCREENING_ILLUSTRATIONS.find(i => i.id === illId);
+      if (!item) return;
+
+      document.getElementById('illModalAgeTag').textContent = item.ageTag;
+      document.getElementById('illustrationModalTitle').textContent = item.title;
+      document.getElementById('illModalSvgBox').innerHTML = item.svg.replace('h-28', 'h-44');
+      document.getElementById('illModalPassDesc').textContent = item.passDesc;
+      document.getElementById('illModalWarnDesc').textContent = item.warnDesc;
+
+      document.getElementById('illustrationModal').classList.remove('hidden');
+    }
+
+    function closeIllustrationModal() {
+      document.getElementById('illustrationModal').classList.add('hidden');
+    }
+
+
+
+    /*************************************************************************
+     * 17. 分頁三：高雄市育兒資源 / 臨托 / 公托 / 初篩診所 / 聯評醫院查詢
+     *************************************************************************/
+    function setResourceCategory(category) {
+      appState.resourceCategory = category;
+      renderResourcesList();
+    }
+
+    const DISTRICT_ORDER = Array.from(document.querySelectorAll('#inputDistrict option')).map(o => o.value);
+
+    function populateResourceDistrictOptions() {
+      const selectEl = document.getElementById('selectResourceDistrict');
+      if (!selectEl || selectEl.dataset.populated) return;
+      const districts = [...new Set(KH_PARENTING_RESOURCES.map(r => r.district).filter(Boolean))]
+        .sort((a, b) => DISTRICT_ORDER.indexOf(a) - DISTRICT_ORDER.indexOf(b));
+      districts.forEach(d => {
+        const count = KH_PARENTING_RESOURCES.filter(r => r.district === d).length;
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `${d}（${count}）`;
+        selectEl.appendChild(opt);
+      });
+      selectEl.dataset.populated = '1';
+    }
+
+    /** 關鍵字比對：支援空白分隔多個關鍵字，並自動展開同義詞（如：初篩→發展篩檢、聯評→聯合評估） */
+    function resourceMatchesKeyword(item, keyword) {
+      if (!keyword) return true;
+      const haystack = [
+        item.name, item.address, item.district, item.info, item.categoryLabel,
+        RES_CATEGORY_META[item.category] ? RES_CATEGORY_META[item.category].tags : '',
+        item.phone
+      ].join(' ').toLowerCase();
+      const tokens = keyword.split(/\s+/).filter(Boolean);
+      return tokens.every(token => {
+        const variants = new Set([token]);
+        Object.entries(SEARCH_SYNONYMS).forEach(([key, list]) => {
+          if (token.includes(key)) list.forEach(v => variants.add(token.replace(key, v)));
+        });
+        return [...variants].some(v => haystack.includes(v.toLowerCase()));
+      });
+    }
+
+    function filterByBabyDistrict() {
+      const selectEl = document.getElementById('selectResourceDistrict');
+      const babyDist = appState.profile.district;
+      const optionExists = Array.from(selectEl.options).some(opt => opt.value === babyDist);
+      selectEl.value = optionExists ? babyDist : 'all';
+      renderResourcesList();
+      if (optionExists) {
+        showToast(`已為您篩選「${babyDist}」相關資源`, 'info');
+      } else {
+        showToast(`目前資料庫尚無「${babyDist}」據點，已顯示全市資源，可參考鄰近行政區`, 'warning');
+      }
+    }
+
+    function renderResourcesList() {
+      document.querySelectorAll('.res-cat-btn').forEach(btn => {
+        const active = btn.dataset.resCat === appState.resourceCategory;
+        btn.className = active
+          ? 'res-cat-btn btn-touch shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold border cursor-pointer bg-apricot text-white border-apricot shadow-sm'
+          : 'res-cat-btn btn-touch shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer bg-cream hover:bg-apricot-light text-cocoa border-sand';
+      });
+
+      populateResourceDistrictOptions();
+      const selectedDistrict = document.getElementById('selectResourceDistrict').value;
+      const keyword = document.getElementById('inputResourceKeyword').value.trim().toLowerCase();
+
+      const filtered = KH_PARENTING_RESOURCES.filter(item => {
+        const matchDistrict = selectedDistrict === 'all' || item.district === selectedDistrict;
+        const matchCategory = appState.resourceCategory === 'all' || item.category === appState.resourceCategory;
+        const matchKeyword = resourceMatchesKeyword(item, keyword);
+        return matchDistrict && matchCategory && matchKeyword;
+      });
+
+      document.getElementById('resourceCountText').textContent = `共找到 ${filtered.length} 處高雄市育兒與篩檢醫療機構`;
+
+      const container = document.getElementById('resourcesListContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="md:col-span-2 bg-white rounded-2xl p-8 text-center border border-sand space-y-2">
+            <div class="text-4xl">🔍</div>
+            <p class="font-extrabold text-cocoa">找不到符合條件的機構</p>
+            <p class="text-xs text-cocoa-muted">建議切換為「高雄市全區」或點選上方「查看高市衛生局完整機構名單」。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.address.startsWith('巡迴') ? '高雄市 ' + item.name : item.name + ' ' + item.address)}`;
+
+        let catBadgeColor = 'bg-apricot-light text-apricot-dark';
+        if (item.category === 'respite') catBadgeColor = 'bg-amber-100 text-amber-800';
+        if (item.category === 'public') catBadgeColor = 'bg-sage-light text-sage-dark';
+        if (item.category === 'clinic') catBadgeColor = 'bg-sky-50 text-sky-800 border border-sky-200';
+        if (item.category === 'hospital') catBadgeColor = 'bg-coral-light text-coral-dark';
+
+        return `
+          <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sand flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-apricot-dark text-white">
+                  ${escapeHtml(item.district || '全市巡迴')}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${catBadgeColor}">
+                  ${escapeHtml(item.categoryLabel)}
+                </span>
+              </div>
+
+              <h3 class="text-base font-extrabold text-cocoa leading-snug">
+                ${escapeHtml(item.name)}
+              </h3>
+
+              <div class="text-xs text-cocoa-muted space-y-0.5 font-medium">
+                <div class="notranslate" translate="no">📍 ${escapeHtml(item.address)}</div>
+                <div>🕒 ${escapeHtml(item.hours)}</div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-cocoa leading-relaxed bg-cream p-3 rounded-2xl border border-sand/80">
+                ${escapeHtml(item.info)}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-sand">
+              ${item.dial ? `<a
+                href="tel:${item.dial}"
+                class="btn-touch py-2.5 px-3 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-extrabold flex items-center justify-center gap-1.5 text-center"
+              >
+                <span>📞 撥打 <span class="notranslate" translate="no">${escapeHtml(item.phone)}</span></span>
+              </a>` : `<span class="py-2.5 px-3 rounded-xl bg-sand text-cocoa-muted text-xs font-extrabold flex items-center justify-center text-center">⏸️ ${escapeHtml(item.phone)}</span>`}
+              <a
+                href="${mapUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-touch py-2.5 px-3 rounded-xl bg-apricot-light hover:bg-apricot text-apricot-dark hover:text-white border border-apricot-border text-xs font-extrabold flex items-center justify-center gap-1.5 text-center"
+              >
+                <span>🗺️ Google 地圖導航</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 19. 應用程式初始化
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStateFromStorage();
+      bindProfileListeners();
+      syncProfileUI(true);
+      applyStaticI18n();
+      switchParentTab('timeline');
+      renderScreeningTabs();
+      renderScreeningStage();
+      renderSelfScreeningIllustrations();
+      renderResourcesList();
+
+      if (appState.lang !== 'zh') {
+        setGoogTransCookie(LANG_META[appState.lang].google);
+        loadGoogleTranslate();
+      }
+
+      // 彈窗：點背景或按 Esc 關閉
+      document.querySelectorAll('[role="dialog"]').forEach(modal => {
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') document.querySelectorAll('[role="dialog"]').forEach(m => m.classList.add('hidden'));
+      });
+    });
+  </script>
+</body>
+</html>
